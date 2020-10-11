@@ -3,9 +3,9 @@
   * [Packages And Modules][packages-and-modules]
   * [Command-Line][command-line]
   * [Project Structure][project-structure]
-* [Package Management][package-management]
-    * Create A Package
-    * Distribute A Package
+  * [Package Management][package-management]
+      * Create A Package
+      * Distribute A Package
 * Docker
   * Intro
   * Build A Docker Image
