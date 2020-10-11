@@ -1,4 +1,3 @@
-
 ### Is it possible to invoke a function from the terminal?
 
 - Short answer - **it depends**
@@ -60,7 +59,7 @@
 
 ### Why is it possible to execute `python -m appy`?
 
-The [appy/\_\_main\_\_.py](./appy/__main__.py) file acts like the `if __main__` code snippet, but on packages. This enables the `appy` package to be executed with `python -m` or with [runpy](https://docs.python.org/3/library/runpy.html)
+The [appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/appy/__main__.py) file acts like the `if __main__` code snippet, but on packages. This enables the `appy` package to be executed with `python -m` or with [runpy](https://docs.python.org/3/library/runpy.html)
 
 ```bash
 meirgabay@~/python-project (master)$ python -m appy
@@ -73,7 +72,7 @@ Hello willy
 
 The `runpy` package provides the ability to run modules from a module (Python script).
 
-[main.py](./main.py)
+[main.py](../main.py)
 
 ```python
 import runpy

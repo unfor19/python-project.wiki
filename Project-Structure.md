@@ -11,7 +11,7 @@
   packages=find_packages()
   ```
 
-  **OR** manually declare the packages to include in [setup.py](./setup.py)
+  **OR** manually declare the packages to include in [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)
   <br>I prefer this approach, it helps keeping the project clean from `__init__.py`, and the package management is solely managed in `setup.py`
 
   ```
