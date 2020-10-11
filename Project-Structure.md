@@ -17,3 +17,16 @@
   ```
   packages=['appy', 'appy.core', 'appy.utils']
   ```
+
+### Is there a good framework for creating a Python CLI?
+
+- Short answer - **yes! more than a few!**
+- The [Click Framework](https://click.palletsprojects.com/en/7.x/) is amazing! I used it in [githubsecrets](https://github.com/unfor19/githubsecrets) and [frigga](https://github.com/unfor19/frigga)
+  <br>_NOTE_: you'll discover that I have `__init__.py` files in my projects, that's a nasty old habit, I promise I will drop them, I promise
+- Read more about the available Python CLI frameworks in this great blog post - [Building Beautiful Command Line Interfaces with Python](https://codeburst.io/building-beautiful-command-line-interfaces-with-python-26c7e1bb54df)
+
+### Where can I find a well-structured Python project?
+
+- [sampleproject](https://github.com/pypa/sampleproject) - the official Python sample project
+- [Django](https://github.com/django/django) - a complex Python project
+- [requests](https://github.com/psf/requests) - a non-complex Python project
