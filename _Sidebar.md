@@ -4,11 +4,12 @@
   * [Command-Line][command-line]
   * [Project Structure][project-structure]
 * [Package Management][package-management]
-    * Build A Package
+    * Create A Package
     * Distribute A Package
 * Docker
   * Intro
-  * Docker Multistage
+  * Build A Docker Image (Package)
+  * Multistage Build
 * CI/CD
   * Intro
   * GitHub Actions
