@@ -8,7 +8,7 @@
     * Distribute A Package
 * Docker
   * Intro
-  * Build A Docker Image (Package)
+  * Build A Docker Image
   * Multistage Build
 * CI/CD
   * Intro
