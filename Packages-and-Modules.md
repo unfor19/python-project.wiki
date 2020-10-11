@@ -1,0 +1,18 @@
+
+### Project, Packages, Modules and Scripts, what are they?
+
+- Project - a directory, also known as the top-level package, which contains packages and modules
+- Package (in a project) - a directory which contains modules and/or packages (sub-directories)
+- Script - a Python script (`.py`) which can be exected from the terminal
+- Module - a Python script (`.py`) which can be imported with `import` and `from`
+
+### What about Packages which are not part of a project?
+
+- Package (built-in) - a package which is shipped with Python and can be imported with `import` and `from`
+- Package (pip) - a package which is installed with [pip](https://pypi.org/project/pip/) and can be imported with `import` and `from`. Think about it, pip stands for **P**ackage **I**nstaller for **P**ython
+
+### How do I import Packages and Modules that I've created?
+
+- Python project's packages and modules can be imported with **relative paths** from any module which is **part of the same project**. An example is available in [appy/core/app.py](https://github.com/unfor19/python-project/blob/master/appy/core/app.py#L1)
+
+- If you intend to import a package or a module which is **not part of the same project**, you'll have to use **absolute paths**. This can be done with [importlib](https://docs.python.org/3/library/importlib.html), see this [StackOverflow answer](https://stackoverflow.com/questions/67631/how-to-import-a-module-given-the-full-path).
