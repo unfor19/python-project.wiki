@@ -1,1 +1,1 @@
-[DockerHub](https://hub.docker.com/r/unfor19/appy)
+* [appy in DockerHub](https://hub.docker.com/r/unfor19/appy)
