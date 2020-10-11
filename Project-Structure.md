@@ -1,4 +1,4 @@
-### Do I need the \_\_init\_\_.py file?
+### Do I need the `__init__.py` file?
 
 - Short answer - **it depends**
 - In previous versions of Python, you had to create the `__init__.py` file in each directory that you want to import as a package, they were called _regular packages_. From version 3.3+ it is not required anymore - [Implicit Namespace Packages](https://www.python.org/dev/peps/pep-0420/), packages without an `__init__.py` file are called _namespace packages_
