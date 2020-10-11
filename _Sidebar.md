@@ -1,12 +1,14 @@
 * [Home][home]
-* [Packages and Modules][packages-and-modules]
-* [Command-Line][command-line]
+* Python
+  * [Packages And Modules][packages-and-modules]
+  * [Command-Line][command-line]
+  * [Project Structure][project-structure]
 * [Package Management][package-management]
-  * Create a package
-* [Project Structure][project-structure]
+    * Build A Package
+    * Distribute A Package
 * Docker
   * Intro
-  * Docker multistage
+  * Docker Multistage
 * CI/CD
   * Intro
   * GitHub Actions
