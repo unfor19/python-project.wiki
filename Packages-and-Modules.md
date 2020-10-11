@@ -16,3 +16,11 @@
 - Python project's packages and modules can be imported with **relative paths** from any module which is **part of the same project**. An example is available in [appy/core/app.py](https://github.com/unfor19/python-project/blob/master/appy/core/app.py#L1)
 
 - If you intend to import a package or a module which is **not part of the same project**, you'll have to use **absolute paths**. This can be done with [importlib](https://docs.python.org/3/library/importlib.html), see this [StackOverflow answer](https://stackoverflow.com/questions/67631/how-to-import-a-module-given-the-full-path).
+
+
+### Why do relative imports raise a problem in pylint?
+
+The error - `Attempted relative import beyond top-level packagepylint(relative-beyond-top-level)`
+
+- Short answer - **I don't know**
+- All I can say is that it doesn't happen with [flake8](https://flake8.pycqa.org/en/latest/)
