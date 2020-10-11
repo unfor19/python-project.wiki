@@ -2,7 +2,14 @@
 * [Packages and Modules][packages-and-modules]
 * [Command-Line][command-line]
 * [Package Management][package-management]
+  * Create a package
 * [Project Structure][project-structure]
+* Docker
+  * Intro
+  * Docker multistage
+* CI/CD
+  * Intro
+  * GitHub Actions
 
 [home]: https://github.com/unfor19/python-project/wiki
 [command-line]: https://github.com/unfor19/python-project/wiki/Command-Line
