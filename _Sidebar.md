@@ -1,4 +1,5 @@
 * [Home][home]
+* [Packages and Modules][packages-and-modules]
 * [Command-Line][command-line]
 * [Package Management][package-management]
 * [Project Structure][project-structure]
@@ -7,3 +8,4 @@
 [command-line]: https://github.com/unfor19/python-project/wiki/Command-Line
 [package-management]: https://github.com/unfor19/python-project/wiki/Package-Management
 [project-structure]: https://github.com/unfor19/python-project/wiki/Project-Structure
+[packages-and-modules]: https://github.com/unfor19/python-project/wiki/Packages-and-Modules
