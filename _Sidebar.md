@@ -3,7 +3,8 @@
   * [Packages And Modules][packages-and-modules]
   * [Command-Line][command-line]
   * [Project Structure][project-structure]
-  * [Package Management][package-management]
+  * Package Management
+      * [Basic Package Management](basic-package-management)
       * Create A Package
       * Distribute A Package
 * Docker
@@ -19,3 +20,4 @@
 [package-management]: https://github.com/unfor19/python-project/wiki/Package-Management
 [project-structure]: https://github.com/unfor19/python-project/wiki/Project-Structure
 [packages-and-modules]: https://github.com/unfor19/python-project/wiki/Packages-and-Modules
+[basic-package-management]: https://github.com/unfor19/python-project/wiki/Basic-Package-Management
