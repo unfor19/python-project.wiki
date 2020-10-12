@@ -25,6 +25,7 @@ python setup.py sdist bdist_wheel
 
 ### What's `setup.py`? How do I use it?
 
+- This is your package's metadata, which includes all the information and instructions that are required by `pip` to install your package
 - See this project's [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py), we'll go through it
 - First step is to read the `README` and `version`, so we can inject them to `setuptools`
 - The `setup`! I'll go over the things that may not be so clear
