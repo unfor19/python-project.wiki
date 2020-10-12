@@ -5,7 +5,7 @@
   * [Project Structure][project-structure]
   * Package Management
       * [Basic Package Management](basic-package-management)
-      * Create A Package
+      * [Create A Package](create-a-package)
       * Distribute A Package
 * Docker
   * Intro
@@ -21,3 +21,4 @@
 [project-structure]: https://github.com/unfor19/python-project/wiki/Project-Structure
 [packages-and-modules]: https://github.com/unfor19/python-project/wiki/Packages-and-Modules
 [basic-package-management]: https://github.com/unfor19/python-project/wiki/Basic-Package-Management
+[create-a-package]: https://github.com/unfor19/python-project/wiki/Create-A-Package
