@@ -33,9 +33,9 @@ Successfully installed unfor19-python-project-0.0.1
 
 ### Is there a way to install in development mode?
 
-- Short answer - Yes there is! `pip install --editable .` ([docs](https://pip.pypa.io/en/stable/reference/pip_install/#install-editable))
-- Using the `--editable` flag means that the installed package gets updated on every change of the source code
-- This is an awesome feature since you **don't need** to do `pip install .` after each code change. Simply run `pip install --editable .` once, and start developing your application!
+- Short answer - **Yes**! `pip install --editable .`
+- Providing the [--editable](https://pip.pypa.io/en/stable/reference/pip_install/#install-editable) flag means that the installed package gets updated on every change of the source code
+- You **don't need** to do `pip install .` after each time you change the source code. Simply run `pip install --editable .` once, and start developing your application!
 
 ### How do I import this package after installing it?
 
