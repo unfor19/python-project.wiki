@@ -3,7 +3,11 @@
 - The most common ones are [setuptools](https://setuptools.readthedocs.io/en/latest/) and [wheel](https://wheel.readthedocs.io/en/stable/)
 - To read more about the differences between them - [Wheel vs Egg](https://packaging.python.org/discussions/wheel-vs-egg/)
 - My preference is to use wheel, read [this](https://realpython.com/python-wheels/#advantages-of-python-wheels) to learn why
-- To be clear, you need both `setuptools` and `wheel` to create a proper Python package - `pip install -U setuptools wheel`
+- To be clear, you need both `setuptools` and `wheel` to create a proper Python package
+
+```
+pip install -U setuptools wheel
+```
 
 ### Which files are required to create a Python package?
 
