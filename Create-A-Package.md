@@ -17,7 +17,11 @@ There are many tutorials out there, this is a TL;DR version of how to do it
 - [README.md](https://github.com/unfor19/python-project/blob/master/README.md) file, this will appear both in GitHub (or any other git host) and PyPi. See [githubsecrets](https://pypi.org/project/githubsecrets)'s README in PyPi
 - [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py) - I'll explain more about it in the next question
 - [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) - I use it only for setuptools that the long description should be my README file and it's written in MarkDown language
-- Once everything is set in `setup.py` and `setup.cfg`, run `python setup.py sdist bdist_wheel`
+- Once everything is set in `setup.py` and `setup.cfg`, run
+
+```
+python setup.py sdist bdist_wheel
+```
 
 ### What's `setup.py`? How do I use it?
 
