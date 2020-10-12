@@ -4,7 +4,7 @@
 - To read more about the differences between them - [Wheel vs Egg](https://packaging.python.org/discussions/wheel-vs-egg/)
 - My preference is to use wheel, read [this](https://realpython.com/python-wheels/#advantages-of-python-wheels) to learn why
 
-### How do I start creating a package?
+### Which files are required to create a Python package?
 
 There are many tutorials out there, this is a TL;DR version of how to do it
 
