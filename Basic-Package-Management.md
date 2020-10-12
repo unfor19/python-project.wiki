@@ -2,7 +2,7 @@
 ### How do I install this package?
 
 1. Clone this repository - `git clone https://github.com/unfor19/python-project.git`
-1. Install from source
+1. Install from source - `pip install .`
 
 ```
 meirgabay@~/python-project (master)$ pip install .
