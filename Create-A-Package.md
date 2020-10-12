@@ -41,6 +41,6 @@ There are many tutorials out there, this is a TL;DR version of how to do it
 
 - Yes - `pip install --only-binary :all: numpy`
 - `--only-binary` - attempts to install from `wheel`
-- `:all:` - enables fallback to source code installation (setuptools)
+- `:all:` - apply to all dependencies
 
 
