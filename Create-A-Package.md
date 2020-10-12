@@ -1,12 +1,8 @@
 ### Which tools are available for creating a Python package?
 
 - The most common ones are [setuptools](https://setuptools.readthedocs.io/en/latest/) and [wheel](https://wheel.readthedocs.io/en/stable/)
-- To read more about the differences between them - [Wheel vs Egg](https://packaging.python.org/discussions/wheel-vs-egg/) and [What Are Python Wheels and Why Should You Care?](https://realpython.com/python-wheels/)
-- My preference is to use wheel. The main reasons - 
-  - Compiles a single `.whl` file, which is essentially a ZIP file of the whole application. Meaning we're not installing from source code, but from a "slim distributed package"
-  - It's much faster than installing from source (setuptools)
-  - wheel's artifacts are much smaller
-  - Read more about [wheel's advantages](https://realpython.com/python-wheels/#advantages-of-python-wheels)
+- To read more about the differences between them - [Wheel vs Egg](https://packaging.python.org/discussions/wheel-vs-egg/)
+- My preference is to use wheel, read [this](https://realpython.com/python-wheels/#advantages-of-python-wheels) to learn why
 
 ### How do I start creating a package?
 
