@@ -3,16 +3,16 @@
 - The most common ones are [setuptools](https://setuptools.readthedocs.io/en/latest/) and [wheel](https://wheel.readthedocs.io/en/stable/)
 - To read more about the differences between them - [Wheel vs Egg](https://packaging.python.org/discussions/wheel-vs-egg/)
 - My preference is to use wheel, read [this](https://realpython.com/python-wheels/#advantages-of-python-wheels) to learn why
+- To be clear, you need both `setuptools` and `wheel` to create a proper Python package - `pip install -U setuptools wheel`
 
 ### Which files are required to create a Python package?
 
 There are many tutorials out there, this is a TL;DR version of how to do it
 
-- You need `setuptools` and `wheel` installed - `pip install -U setuptools wheel`
-- Create a [version](https://github.com/unfor19/python-project/blob/master/version) file and set its initial value to `0.0.1`
-- Create a [README.md](https://github.com/unfor19/python-project/blob/master/README.md) file, this will appear both in GitHub (or any other git host) and PyPi. See [githubsecrets](https://pypi.org/project/githubsecrets)'s README in PyPi
-- Create a [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py) - I'll explain more about it in the next question
-- Create a [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) - I use it only for setuptools that the long description should be my README file and it's written in MarkDown language
+- [version](https://github.com/unfor19/python-project/blob/master/version) file and set its initial value to `0.0.1`
+- [README.md](https://github.com/unfor19/python-project/blob/master/README.md) file, this will appear both in GitHub (or any other git host) and PyPi. See [githubsecrets](https://pypi.org/project/githubsecrets)'s README in PyPi
+- [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py) - I'll explain more about it in the next question
+- [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) - I use it only for setuptools that the long description should be my README file and it's written in MarkDown language
 - Once everything is set in `setup.py` and `setup.cfg`, run `python setup.py sdist bdist_wheel`
 
 ### What's `setup.py`? How do I use it?
