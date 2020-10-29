@@ -44,3 +44,26 @@ Test-PyPi to the rescue!
    $ twine upload --username __token__ --repository testpypi dist/*
    password: pypi-your_token...   
    ```
+
+### Using A CI/CD Service
+
+In the previous sections, the upload was done by using prompts. We should skip prompts when using an automated process such as CI/CD. There are several ways to do so, here's how I do it
+
+1. Create two secrets in your CI/CD service (GitHub Actions, drone.io, CircleCi, etc.)
+   - **PIP_USERNAME**: `__token__`
+   - **PIP_PASSWORD**: `pip-your_token...`
+1. Step the pipeline in your CI/CD service to be triggered by [release](https://docs.github.com/en/free-pro-team@latest/github/administering-a-repository/managing-releases-in-a-repository) (edited or published)
+1. Add the **Publish to PyPi** step to your pipeline. Here's a snippet from [GitHub Actions](https://github.com/unfor19/python-project/blob/master/.github/workflows/release.yml)
+```yaml
+      steps:
+      - name: Build # omitted build step of sdist and bdist_wheel
+      - name: Publish to PyPi
+        env:
+          RELEASE_REF: ${{ github.ref }} # varies between different CI/CD services
+          TWINE_USERNAME: ${{ secrets.PIP_USERNAME }}
+          TWINE_PASSWORD: ${{ secrets.PIP_PASSWORD }}
+          TWINE_NON_INTERACTIVE: true
+        run: |
+          RELEASE_VERSION=$(echo "$RELEASE_REF" | sed "s|refs\/tags\/v||g")
+          [[ $RELEASE_VERSION = *.*.* ]] && twine upload ./dist/* || true
+```
