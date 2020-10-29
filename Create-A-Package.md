@@ -5,12 +5,38 @@
    ```
 1. The following files in your Python project
    - **[version](https://github.com/unfor19/python-project/blob/master/version)**: set its initial value to `0.0.1`
+   - **[{PACKAGE_NAME}/\_\_init\_\_.py](https://github.com/unfor19/python-project/blob/master/appy/__init__.py)**: set its initial value to `__version__ = 0.0.1`
    - **[README.md](https://github.com/unfor19/python-project/blob/master/README.md)**: this will appear both in GitHub (or any other git host) and PyPi
    - **[setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)**: more about it in the next section
    - **[setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg)**: I use to set the long description should be README.md file and it's written in MarkDown language
 1. (Optional) [Use this project as a template](https://github.com/unfor19/python-project/generate) if you haven't previously created a Python project
 
 ## Getting Started
+
+### The `__init__.py` file
+
+In previous versions of Python, you had to create the `__init__.py` file in each directory that you want to import as a package, they were called _regular packages_. From version 3.3+ [Implicit Namespace Packages](https://www.python.org/dev/peps/pep-0420/) were introduced, which means that any directory without an `__init__.py` file is defined as a _namespace package_.
+
+When creating a Python package with [setuptools](https://pypi.org/project/setuptools/), you'll need to add `__init__.py` to all of the `packages`, so the functions [find_packages](https://setuptools.readthedocs.io/en/latest/userguide/package_discovery.html?highlight=find_packages#using-find-or-find-packages) will be able to automatically import them. Read more about it here in the docs - [Listing whole packages](https://docs.python.org/3/distutils/setupscript.html#listing-whole-packages)
+
+An alternative for adding `__init__.py` file to each directory, is to manually add the names of the packages that you want to include in `setup.py`. More on that in the next section.
+
+Another use for the `__init__.py` file is for declaring the `__version__` attribute of your application. This step will be covered in the following sections.
+
+### Possible Methods For Discovering Packages
+
+Use **ONE** of the following methods
+
+- Add `__init__.py` to each package directory, and use `find_packages()`
+  ```
+  packages=find_packages()
+  ```
+- Declare the packages to in [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)
+  <br>I prefer this approach, it helps to keep the project clean from `__init__.py`, and the package management is solely managed in `setup.py`
+
+  ```
+  packages=['appy', 'appy.core', 'appy.utils']
+  ```
 
 ### Understanding setup.py
 
@@ -59,3 +85,11 @@ This is useful for checking whether the wheel package was built properly, before
 ## References
 - [Wheel vs Egg (setuptools)](https://packaging.python.org/discussions/wheel-vs-egg/)
 - [Advantages Of Python Wheel](https://realpython.com/python-wheels/#advantages-of-python-wheels)
+- Well-structured Python projects
+  - [sampleproject](https://github.com/pypa/sampleproject) - the official Python sample project
+  - [Django](https://github.com/django/django) - a complex Python project
+  - [requests](https://github.com/psf/requests) - a non-complex Python project
+- Frameworks for creating a Python CLI
+  - The [Click Framework](https://click.palletsprojects.com/en/7.x/) is amazing! I used it in [githubsecrets](https://github.com/unfor19/githubsecrets) and [frigga](https://github.com/unfor19/frigga)
+  <br>_NOTE_: you'll discover that I have `__init__.py` files in my projects, that's a nasty old habit, I promise I will drop them, I promise
+  - Read more about the available Python CLI frameworks in this great blog post - [Building Beautiful Command Line Interfaces with Python](https://codeburst.io/building-beautiful-command-line-interfaces-with-python-26c7e1bb54df)
