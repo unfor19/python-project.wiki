@@ -4,7 +4,7 @@
   * [Command-Line][command-line]
   * [Project Structure][project-structure]
   * Package Management
-      * [Basic Package Management](basic-package-management)
+      * [Intro](python-package-management-intro)
       * [Create A Package](create-a-package)
       * [Publish to PyPi](publish-to-pypi)
 * Docker
@@ -20,6 +20,6 @@
 [package-management]: https://github.com/unfor19/python-project/wiki/Package-Management
 [project-structure]: https://github.com/unfor19/python-project/wiki/Project-Structure
 [packages-and-modules]: https://github.com/unfor19/python-project/wiki/Packages-and-Modules
-[basic-package-management]: https://github.com/unfor19/python-project/wiki/Basic-Package-Management
+[package-development-process]: https://github.com/unfor19/python-project/wiki/Package-Development-Process
 [create-a-package]: https://github.com/unfor19/python-project/wiki/Create-A-Package
 [publish-to-pypi]: https://github.com/unfor19/python-project/wiki/Publish-To-PyPi
