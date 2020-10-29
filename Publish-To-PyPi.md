@@ -1,7 +1,7 @@
 ## Requirements
 1. `dist/` directory - contains the artifacts of `sdist` and `bdist_wheel`, see [Create A Package](https://github.com/unfor19/python-project/wiki/create-a-package)
 1. [PyPi account](https://pypi.org/account/register/) - to host the package
-1. [twine](https://twine.readthedocs.io/en/latest/#why-should-i-use-this) - use this tool for publish packages to PyPi
+1. [twine](https://twine.readthedocs.io/en/latest/#why-should-i-use-this) - A CLI for publishing packages to PyPi
    ```
    $ pip install -U twine
    ```
@@ -16,12 +16,12 @@
    - **Scope**: `Entire account (all projects)`
    - Click **Add token**
    - Save the token in a safe place, we'll use it in the next step
-1. Publish to PyPi with twine - the username should be hard coded to `__token__`, do **NOT** use your username
+1. Publish to PyPi with twine - the username should be hardcoded to `__token__`, do **NOT** use your username
    ```
    $ twine upload --username __token__ dist/*
    password: pypi-your_token...
    ```
-1. Create an API token and scope it to the newly published package - replace `appy` with the package name
+1. Create an API token and set its scope to the newly published package - replace `appy` with the package name
    - [Login to PyPi](https://pypi.org/account/login/) > **Account Settings** > **[Add API Token](https://pypi.org/manage/account/token/)**
    - **Token name**: `appy`
    - **Scope**: `appy`
@@ -30,20 +30,30 @@
 1. Remove `temp-global` API token - we don't need it anymore
    - [Login to PyPi](https://pypi.org/account/login/) > **Account Settings**
    - Next to `temp global` > Click **Options** > Click **Remove token**
+1. Install the package from PyPi
+   ```
+   $ pip install YOUR_PACKAGE_NAME
+   ```
+
 
 ### Publish To Test-PyPi
 
-In some cases, you'll want to publish the application to a testing environment before publishing it to the outside world.
+In some cases, you'll want to publish the application to a testing environment before distributing it to your end-users.
 
 Test-PyPi to the rescue!
 > a separate instance of the Python Package Index that allows you to try distribution tools and processes without affecting the real index.
 
 1. Register for [Test-PyPi](https://test.pypi.org/account/register/)
-1. Do the same process as in `Publish to PyPi`, and modify twine's upload command with `--repository testpypi`
+1. Do the same process as in `Publish to PyPi`, and add to twine's upload command the `--repository testpypi` flag
    ```
    $ twine upload --username __token__ --repository testpypi dist/*
-   password: pypi-your_token...   
+   password: pypi-your_token...
    ```
+1. Install the package from Test PyPi
+   ```
+   $ pip install --index-url https://test.pypi.org/simple/ YOUR_PACKAGE_NAME
+   ```
+   **NOTE**: Don't let it fool you, the `simple/` is part of the URL, it's not part of the example so don't omit it
 
 ### Using A CI/CD Service
 
