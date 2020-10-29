@@ -15,7 +15,7 @@ pyenv is great for checking backward compatibility, for example, I have Python 3
 
 #### Switching To A Different Python Version
 
-  1. Install relevant version - `pyenv install 3.7.7`
+  1. Install the relevant Python version - `pyenv install 3.7.7`
   1. Run `export PYENV_VERSION=3.7.7`
 
 - For a day to day use
