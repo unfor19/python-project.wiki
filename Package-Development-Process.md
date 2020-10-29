@@ -1,6 +1,6 @@
 ## Requirements
 
-1. Previous section - [Create A Package](https://github.com/unfor19/python-project/wiki/create-a-package)
+1. You've gone through [Create A Package](https://github.com/unfor19/python-project/wiki/create-a-package)
 1. Install [pyenv](https://github.com/pyenv/pyenv#installation)
 
 ## Getting Started
@@ -53,7 +53,7 @@ It's possible to install the package from Source code, though each time that you
 ```
 $ pip install .
 Processing /Users/meirgabay/python-project
-Building wheels for collected packages: unfor19-python-project
+Building wheels for collected packages: unfor19-appy
 ...
 Successfully installed unfor19-appy-0.0.1
 ```
