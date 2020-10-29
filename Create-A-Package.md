@@ -74,7 +74,7 @@ The following directories will be created after the Build step
 
 ### Install A Wheel Package
 
-The following Bash script will search for `.*` in `dist/`, there should be only one file. If you're building for a specific operating system, like macOS, Windows, or Linux, then change `.*` to `*{SPECIFIC_OS_NAME}*.whl`
+The following Bash script will search for `.*` in `dist/`, there should be only one file. If you're building for a specific operating system, like macOS, Windows, or Linux, then change `.*` to `*{SPECIFIC_OS_NAME}*.whl`. The `{}` represents the name of the `*.whl` file that was found and `\;` means it's the end of an `-exec`.
 
 ```bash
 $ find dist/ -type f -name *.whl -exec pip install {} \;
