@@ -6,7 +6,7 @@
   * Package Management
       * [Basic Package Management](basic-package-management)
       * [Create A Package](create-a-package)
-      * [Distribute A Package](distribute-a-package)
+      * [Publish to PyPi](publish-to-pypi)
 * Docker
   * Intro
   * Build A Docker Image
@@ -22,4 +22,4 @@
 [packages-and-modules]: https://github.com/unfor19/python-project/wiki/Packages-and-Modules
 [basic-package-management]: https://github.com/unfor19/python-project/wiki/Basic-Package-Management
 [create-a-package]: https://github.com/unfor19/python-project/wiki/Create-A-Package
-[distribute-a-package]: https://github.com/unfor19/python-project/wiki/Distribute-A-Package
+[publish-to-pypi]: https://github.com/unfor19/python-project/wiki/Publish-To-PyPi
