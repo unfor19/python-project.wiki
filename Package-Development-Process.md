@@ -46,6 +46,21 @@ Python 3.7.7
 Python 3.8.2
 ```
 
+### Python Virtual Environments
+
+If this is the first time you hear this term, then I suggest you go read about the [venv](https://docs.python.org/3/tutorial/venv.html) package.
+
+Using virtual environments assists with isolating the package's requirements (packages) from the packages which are installed on your machine.
+
+```bash
+(python-project) $ python -m venv ENV
+(python-project) $ source ./ENV/bin/activate
+(ENV) (python-project) $ pip install .
+(ENV) (python-project) $ pip freeze > requirements.txt  # generate a list of required packages with version constraints
+(ENV) (python-project) $ deactivate
+(python-project) $ # we're out of the virtual environment
+```
+
 ### Install the Package From Source Code
 
 It's possible to install the package from Source code, though each time that your code changes, you'll need to re-install the package to test the newly added features.
