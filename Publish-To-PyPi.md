@@ -77,3 +77,7 @@ In the previous sections, the upload was done by using prompts. We should skip p
           RELEASE_VERSION=$(echo "$RELEASE_REF" | sed "s|refs\/tags\/v||g")
           [[ $RELEASE_VERSION = *.*.* ]] && twine upload ./dist/* || true
 ```
+
+## References
+
+- [Using Test-PyPi](https://packaging.python.org/guides/using-testpypi/)
