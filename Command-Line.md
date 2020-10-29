@@ -1,38 +1,43 @@
+## Requirements
+1. It would be easier to understand the examples if you run the examples by yourself - [use this project as a template](https://github.com/unfor19/python-project/generate)
+
+### Getting Started
+
 ### Executing modules from the project's root directory (top-level package)
 
-- [main.py](./main.py)
+- [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/appy/__main__.py)
 
   ```bash
-  meirgabay@~/python-project (master)$ python main.py
+  (python-project) $ python main.py
   My Path: python-project/main.py
   Insert your name: willy
   Hello willy
 
 
-  meirgabay@~/python-project (master)$ python -m appy
+  (python-project) $ python -m appy
   My Path: python-project/appy/__main__.py
   Insert your name: willy
   Hello willy
   ```
 
-- [appy/core/app.py](./appy/core/app.py)
+- [appy/core/app.py](https://github.com/unfor19/python-project/blob/master/appy/core/app.py)
 
   ```bash
   # Contains relative imports - `..utils.message`
-  meirgabay@~/python-project (master)$ python appy/core/app.py
+  (python-project) $ python appy/core/app.py
   Traceback (most recent call last):
     File "appy/core/app.py", line 1, in <module>
       from ..utils import message
   ImportError: attempted relative import with no known parent package
 
 
-  meirgabay@~/python-project (master)$ python -m appy.core.app
+  (python-project) $ python -m appy.core.app
   My Path: python-project/appy/core/app.py
   Insert your name: willy
   Hello willy
   ```
 
-- [appy/utils/message.py](./appy/utils/message.py)
+- [appy/utils/message.py](https://github.com/unfor19/python-project/blob/master/appy/utils/message.py)
 
   ```bash
   # Doesn't contain relative imports, so no exceptions were raised
