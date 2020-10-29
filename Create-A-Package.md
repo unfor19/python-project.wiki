@@ -4,60 +4,57 @@
    $ pip install -U setuptools wheel
    ```
 1. The following files in your Python project
-   - [version](https://github.com/unfor19/python-project/blob/master/version) - set its initial value to `0.0.1`
-   - [README.md](https://github.com/unfor19/python-project/blob/master/README.md) - this will appear both in GitHub (or any other git host) and PyPi
-   - [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py) - I'll explain more about it in the next section
-   - [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) - I use it only for setuptools that the long description should be README.md file and it's written in MarkDown language
-1. (Optional) Clone this project
-   ```
-   $ git clone https://github.com/unfor19/python-project.git
-   ```
+   - **[version](https://github.com/unfor19/python-project/blob/master/version)**: set its initial value to `0.0.1`
+   - **[README.md](https://github.com/unfor19/python-project/blob/master/README.md)**: this will appear both in GitHub (or any other git host) and PyPi
+   - **[setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)**: more about it in the next section
+   - **[setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg)**: I use to set the long description should be README.md file and it's written in MarkDown language
+1. (Optional) [Use this project as a template](https://github.com/unfor19/python-project/generate) if you haven't previously created a Python project
 
 ## Getting Started
 
 ### Understanding setup.py
 
-- This is your package's metadata, which includes all the information and instructions that are required by `pip` to install your package
-- See this project's [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py), we'll go through it
+This is your package's metadata, which includes all the information and instructions that are required by `pip` to install your package. See this project's [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py), we'll go through it.
+
 - The first two `with open` commands read `README.md` and `version`, so we can inject them to `setuptools`
-- The `setup`! I'll go over the things that may not be so clear
-- `packages` - a list of **your project's** packages. You can either name them one by one like I did or use the `find_packages()` function, which relies on the fact you put `__init__.py` in each directory which is a package, your call
-- `include_package_data` - for adding [non-code files](https://python-packaging.readthedocs.io/en/latest/non-code-files.html), this also means you should add a `MANIFEST.in` file. I like to keep it `True`, just in case I need to add files in the future
-- `url` - In PyPi it will be the HomePage of the package, usually it's a link to your GitHub repository
-- `download_url` - the location of the package's `tar.gz`, it should be dynamic according to the release version
-- `entry_points` - relevant for a CLI package only. If your package is only imported then there's no need for that
-- `install_requires` - I like to maintain the requirements **manually** - each package that is added to the project is a big deal, so **I don't parse/generate** my `requirements.txt` file
+- The third `with open` will automatically update `appy/__init__.py` with the package's version. The version attribute is accessible after importing `appy` by checking its version `appy.__version__`
+- **packages**: a list of **your project's** packages. You can either name them one by one like I did or use the `find_packages()` function, which relies on the fact you put `__init__.py` in each directory which is a package, your call
+- **include_package_data**: for adding [non-code files](https://python-packaging.readthedocs.io/en/latest/non-code-files.html), this also means you should add a `MANIFEST.in` file. I like to keep it `True`, just in case I need to add files in the future
+- **url**: - In PyPi it will be the HomePage of the package, usually it's the URL of your GitHub repository
+- **download_url**: The location of the package's `tar.gz`, it should be dynamic according to the release version
+- **entry_points**: Relevant for a CLI package only. If your package is only imported then there's no need for that
+- **install_requires**: I like to maintain the requirements **manually** - each package that is added to the project is a big deal, so **I don't parse/generate** my `requirements.txt` file
 
 ### Build A Package
 
-Once your project is ready to be built, you can use run 
+Once your project is ready to be built, execute the following command
 
 ```
 $ python setup.py sdist bdist_wheel
 ```
 
-- `sdist` - you're creating `setuptools` artifacts - install from source code
-- `bdist_wheel` - you're creating a `wheel` artifact - a single `.whl` file
--  Why `sdist`? If the installation from `wheel` fails, for any reason, then `pip` falls back and installs from source code (setuptools)
+- **sdist**: you're creating `setuptools` artifacts - enables installing from source code
+- **bdist_wheel**: you're creating a `wheel` artifact - a single `.whl` file which is like a ZIP file of the whole application
+- **Why sdist?**: If the installation from `wheel` fails, for any reason, then `pip` falls back and installs from source code (setuptools)
 
 ### Build Artifacts
 
 The following directories will be created after the Build step
 
-1. `.eggs` -  Contains eggs that were downloaded by setuptools to build, test, and run plug-ins.
-1. `build` - Source files of the application that will be zipped into `.whl`, this is a temporary folder so you can simply ignore it
-1. `{APP_NAME}.egg-info` - The metadata of the application - path to app source files, required packages, entrypoint (for Python CLI App), etc.
-1. `dist` - The artifacts that can be used by pip to install the Python app. The wheel file name is dependant on the [wheel's type]([different types of wheels](https://realpython.com/python-wheels/#different-types-of-wheels)).  If you didn't specify anything, you'll probably generate this filename - `{APP_NAME}-{APP_VERSION}-py3-none-any.whl`
+1. **.eggs**:  Contains eggs that were downloaded by setuptools to build, test, and run plug-ins.
+1. **build**: Source files of the application that will be zipped into `.whl`, this is a temporary folder so you can simply ignore it
+1. **{APP_NAME}.egg-info** - The metadata of the application - path to app source files, required packages, entrypoint (for Python CLI App), etc.
+1. **dist**: - The artifacts that can be used by pip to install the Python app. The wheel file name is dependant on the [wheel's type]([different types of wheels](https://realpython.com/python-wheels/#different-types-of-wheels)).  If you didn't specify anything, you'll probably generate this filename - `{APP_NAME}-{APP_VERSION}-py3-none-any.whl`
 
 ### Install A Wheel Package
 
-The following Bash script will search for `.*` in `dist/`, there should be only one file. If you're building for a specific operating system, like macOS, Windows, or Linux, then change `.*` to `*${SPECIFIC_OS_NAME}*.whl`
+The following Bash script will search for `.*` in `dist/`, there should be only one file. If you're building for a specific operating system, like macOS, Windows, or Linux, then change `.*` to `*{SPECIFIC_OS_NAME}*.whl`
 
 ```bash
-$ find dist/ -type f -name *.whl -exec pip install --no-cache-dir {} \;
+$ find dist/ -type f -name *.whl -exec pip install {} \;
 ```
 
-This is useful for checking whether the wheel package was built properly, before publishing it to PyPi. We'll use this 
+This is useful for checking whether the wheel package was built properly, before publishing it to PyPi.
 
 ## References
 - [Wheel vs Egg (setuptools)](https://packaging.python.org/discussions/wheel-vs-egg/)
