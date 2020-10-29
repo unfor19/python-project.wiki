@@ -32,9 +32,8 @@
    - Next to `temp global` > Click **Options** > Click **Remove token**
 1. Install the package from PyPi
    ```
-   $ pip install YOUR_PACKAGE_NAME
+   $ pip install -u YOUR_PACKAGE_NAME
    ```
-
 
 ### Publish To Test-PyPi
 
@@ -51,7 +50,7 @@ Test-PyPi to the rescue!
    ```
 1. Install the package from Test PyPi
    ```
-   $ pip install --index-url https://test.pypi.org/simple/ YOUR_PACKAGE_NAME
+   $ pip install -u --index-url https://test.pypi.org/simple/ YOUR_PACKAGE_NAME
    ```
    **NOTE**: Don't let it fool you, the string `simple/` is part of the URL, it's not part of the example so don't omit it
 
