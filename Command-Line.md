@@ -1,7 +1,7 @@
 ## Requirements
 1. It would be easier to understand the examples if you run the examples by yourself - [use this project as a template](https://github.com/unfor19/python-project/generate)
 
-### Getting Started
+## Getting Started
 
 ### Executing modules from the project's root directory (top-level package)
 
