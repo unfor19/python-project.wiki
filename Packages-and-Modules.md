@@ -22,5 +22,4 @@
 
 The error - `Attempted relative import beyond top-level packagepylint(relative-beyond-top-level)`
 
-- Short answer - **I don't know**
-- All I can say is that it doesn't happen with [flake8](https://flake8.pycqa.org/en/latest/)
+- **I don't know**, all I can say is that it doesn't happen with [flake8](https://flake8.pycqa.org/en/latest/)
