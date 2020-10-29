@@ -53,7 +53,7 @@ Test-PyPi to the rescue!
    ```
    $ pip install --index-url https://test.pypi.org/simple/ YOUR_PACKAGE_NAME
    ```
-   **NOTE**: Don't let it fool you, the `simple/` is part of the URL, it's not part of the example so don't omit it
+   **NOTE**: Don't let it fool you, the string `simple/` is part of the URL, it's not part of the example so don't omit it
 
 ### Using A CI/CD Service
 
