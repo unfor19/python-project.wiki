@@ -4,8 +4,8 @@
   * [Command-Line][command-line]
   * [Project Structure][project-structure]
   * Package Management
-      * [Intro](python-package-management-intro)
       * [Create A Package](create-a-package)
+      * [Package Development Process](package-development-process)
       * [Publish to PyPi](publish-to-pypi)
 * Docker
   * Intro
