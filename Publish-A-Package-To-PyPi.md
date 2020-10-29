@@ -8,16 +8,17 @@
 
 ## Getting Started
 
+### Publish to PyPi
+
 1. Generate an API token for PyPi
    - [Login to PyPi](https://pypi.org/account/login/) > **Account Settings** > **[Add API Token](https://pypi.org/manage/account/token/)**
    - **Token name**: `temp-global`
    - **Scope**: `Entire account (all projects)`
    - Click **Add token**
    - Save the token in a safe place, we'll use it in the next step
-1. Publish to PyPi with twine
+1. Publish to PyPi with twine - the username should be hard coded to `__token__`, do **NOT** use your username
    ```
-   $ twine upload dist/*
-   username: __token__   # <-- this is the username when using a token, do NOT use your username
+   $ twine upload --username __token__ dist/*
    password: pypi-your_token...
    ```
 1. Create an API token and scope it to the newly published package - replace `appy` with the package name
@@ -29,3 +30,14 @@
 1. Remove `temp-global` API token - we don't need it anymore
    - [Login to PyPi](https://pypi.org/account/login/) > **Account Settings**
    - Next to `temp global` > Click **Options** > Click **Remove token**
+
+### Publish to Test-PyPi
+
+In some cases, you'll want to publish the application to a testing environment before publishing it to the outside world. Test-PyPi environment to the rescue!
+
+1. Register for [Test-PyPi](https://test.pypi.org/account/register/)
+1. Do the same process as in `Publish to PyPi`, only this time, you'll need to modify twine's upload command
+   ```
+   $ twine upload --username __token__ -r testpypi dist/*
+   password: test-pypi-your_token...   
+   ```
