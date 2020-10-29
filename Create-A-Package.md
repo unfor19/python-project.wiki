@@ -46,7 +46,7 @@ This is your package's metadata, which includes all the information and instruct
 - The third `with open` will automatically update `appy/__init__.py` with the package's version. The version attribute is accessible after importing `appy` by checking its version `appy.__version__`
 - **packages**: a list of **your project's** packages. You can either name them one by one like I did or use the `find_packages()` function, which relies on the fact you put `__init__.py` in each directory which is a package, your call
 - **include_package_data**: for adding [non-code files](https://python-packaging.readthedocs.io/en/latest/non-code-files.html), this also means you should add a `MANIFEST.in` file. I like to keep it `True`, just in case I need to add files in the future
-- **url**: - In PyPi it will be the HomePage of the package, usually it's the URL of your GitHub repository
+- **url**: Will appear as the package's HomePage in PyPi, usually it's the URL of your GitHub repository
 - **download_url**: The location of the package's `tar.gz`, it should be dynamic according to the release version
 - **entry_points**: Relevant for a CLI package only. If your package is only imported then there's no need for that
 - **install_requires**: I like to maintain the requirements **manually** - each package that is added to the project is a big deal, so **I don't parse/generate** my `requirements.txt` file
