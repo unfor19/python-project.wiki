@@ -1,8 +1,8 @@
-
-### How do I install this package?
+## Requirements
+1. Either
 
 1. Clone this repository - `git clone https://github.com/unfor19/python-project.git`
-1. Install from source - `pip install .`
+1. Install from source code - `pip install .`
 
 ```
 meirgabay@~/python-project (master)$ pip install .
@@ -61,7 +61,7 @@ Uninstalling unfor19-python-project-0.0.1:
 
 ### Why do you have a weird path with `pyenv` when you run Python?
 
-In some of the examples you might have seen that my Python binary is located in
+In some of the examples, you might have seen that my Python binary is located in
 
 ```
 /Users/meirgabay/.pyenv/versions/3.8.2/Python.framework/Versions/3.8/bin/python
@@ -71,7 +71,7 @@ This is because I'm using [pyenv](https://github.com/pyenv/pyenv), the official 
 
 > pyenv lets you easily **switch between multiple versions of Python**. It's simple, unobtrusive, and follows the UNIX tradition of single-purpose tools that do one thing well.
 
-- pyenv great for checking backwards compatibility
+- pyenv great for checking backward compatibility
 
 - Switching to a different version
 
