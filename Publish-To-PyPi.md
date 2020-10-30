@@ -34,7 +34,7 @@
    ```
    $ pip install --upgrade --force-reinstall --no-deps YOUR_PACKAGE_NAME
    ```
-   **NOTE**: If you have previously installed the package in development mode, you might want to add `--upgrade` to upgrade to the latest version, --force-reinstall` to re-install version 0.0.1, or any other existing version, and  `--no-deps` will prevent re-installing dependencies
+   **NOTE**: If you have previously installed the package in development mode, you might want to add `--upgrade` to upgrade to the latest version, `--force-reinstall` to re-install version 0.0.1, or any other existing version, and  `--no-deps` will prevent re-installing dependencies
 
 ### Publish To Test-PyPi
 
