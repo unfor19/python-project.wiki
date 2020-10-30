@@ -146,7 +146,7 @@ The official definition from the [docs](https://docs.python.org/3/library/functi
 > Return a dictionary representing the current global symbol table. This is always the dictionary of the current module (inside a function or method, this is the module where it is defined, not the module from which it is called).
 
 ```bash
-meirgabay@~/python-project (master)$ python
+(python-project) $ python
 Python 3.8.2 (default, Jun 30 2020, 19:04:41)
 [Clang 11.0.3 (clang-1103.0.32.59)] on darwin
 Type "help", "copyright", "credits" or "license" for more information.
