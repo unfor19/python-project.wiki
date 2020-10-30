@@ -38,7 +38,7 @@
 
 ### Publish To Test-PyPi
 
-In some cases, you'll want to publish the application to a testing environment before distributing it to your end-users.
+In some cases, you'll want to publish the package to a testing environment before distributing it to your end-users.
 
 Test-PyPi to the rescue!
 > a separate instance of the Python Package Index that allows you to try distribution tools and processes without affecting the real index.
