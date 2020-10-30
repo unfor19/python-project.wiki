@@ -32,8 +32,9 @@
    - Next to `temp global` > Click **Options** > Click **Remove token**
 1. Install the package from PyPi
    ```
-   $ pip install -u YOUR_PACKAGE_NAME
+   $ pip install --upgrade --force-reinstall --no-deps YOUR_PACKAGE_NAME
    ```
+   **NOTE**: If you have previously installed the package in development mode, you might want to add `--upgrade` to upgrade to the latest version, --force-reinstall` to re-install version 0.0.1, or any other existing version, and  `--no-deps` will prevent re-installing dependencies
 
 ### Publish To Test-PyPi
 
@@ -50,7 +51,7 @@ Test-PyPi to the rescue!
    ```
 1. Install the package from Test PyPi
    ```
-   $ pip install -u --index-url https://test.pypi.org/simple/ YOUR_PACKAGE_NAME
+   $ pip install --upgrade --force-reinstall --no-deps --index-url https://test.pypi.org/simple/ YOUR_PACKAGE_NAME
    ```
    **NOTE**: Don't let it fool you, the string `simple/` is part of the URL, it's not part of the example so don't omit it
 
