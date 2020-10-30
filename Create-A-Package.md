@@ -5,7 +5,7 @@
    ```
 1. The following files in your Python project
    - **[version](https://github.com/unfor19/python-project/blob/master/version)**: set its initial value to `0.0.1`
-   - **[{PACKAGE_NAME}/\_\_init\_\_.py](https://github.com/unfor19/python-project/blob/master/appy/__init__.py)**: set its initial value to `__version__ = 0.0.1`
+   - **[{PACKAGE_NAME}/\_\_init\_\_.py](https://github.com/unfor19/python-project/blob/master/appy/__init__.py)**: set its initial value to `__version__ = '0.0.1'`
    - **[README.md](https://github.com/unfor19/python-project/blob/master/README.md)**: this will appear both in GitHub (or any other git host) and PyPi
    - **[setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)**: more about it in the next section
    - **[setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg)**: I use to set the long description should be README.md file and it's written in MarkDown language
@@ -49,7 +49,13 @@ This is your package's metadata, which includes all the information and instruct
 - **url**: Will appear as the package's HomePage in PyPi, usually it's the URL of your GitHub repository
 - **download_url**: The location of the package's `tar.gz`, it should be dynamic according to the release version
 - **entry_points**: Relevant for a CLI package only. If your package is only imported then there's no need for that
-- **install_requires**: I like to maintain the requirements **manually** - each package that is added to the project is a big deal, so **I don't parse/generate** my `requirements.txt` file
+- **install_requires**: pip packages that are required to run this package.
+
+### The difference between __install\_packages__ and __requirements.txt__
+
+- **install_requires**: And abstraction of the required packages, without constraining to a specific version, but only setting the minimum required version, for example, `requests>=2.24.0`
+- **[requirements.txt](https://github.com/unfor19/python-project/blob/master/requirements.txt)**: Constraining the required packages to a specific version for perfect compatibility. This is good for a package that is deployed as an application, for example, a Django web application. An example of how to constrain to a specific version `requests==2.24.0`
+
 
 ### Build A Package
 
