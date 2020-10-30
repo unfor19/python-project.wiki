@@ -31,7 +31,7 @@ Use **ONE** of the following methods
   ```
   packages=find_packages()
   ```
-- Declare the packages to in [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)
+- Declare the packages to include in [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)
   <br>I prefer this approach, it helps to keep the project clean from `__init__.py`, and the package management is solely managed in `setup.py`
 
   ```
