@@ -21,7 +21,7 @@ When creating a Python package with [setuptools](https://pypi.org/project/setupt
 
 An alternative for adding `__init__.py` file to each directory, is to manually add the names of the packages that you want to include in `setup.py`. More on that in the next section.
 
-Another use for the `__init__.py` file is for declaring the `__version__` attribute of your application. This step will be covered in the following sections.
+Another use for the `__init__.py` file is for declaring the `__version__` attribute of your package. This step will be covered in the following sections.
 
 ### Possible Methods For Discovering Packages
 
@@ -66,7 +66,7 @@ $ python setup.py sdist bdist_wheel
 ```
 
 - **sdist**: you're creating `setuptools` artifacts - enables installing from source code
-- **bdist_wheel**: you're creating a `wheel` artifact - a single `.whl` file which is like a ZIP file of the whole application
+- **bdist_wheel**: you're creating a `wheel` artifact - a single `.whl` file which is like a ZIP file of the whole package
 - **Why sdist?**: If the installation from `wheel` fails, for any reason, then `pip` falls back and installs from source code (setuptools)
 
 ### Build Artifacts
@@ -74,8 +74,8 @@ $ python setup.py sdist bdist_wheel
 The following directories will be created after the Build step
 
 1. **.eggs**:  Contains eggs that were downloaded by setuptools to build, test, and run plug-ins.
-1. **build**: Source files of the application that will be zipped into `.whl`, this is a temporary folder so you can simply ignore it
-1. **{APP_NAME}.egg-info** - The metadata of the application - path to app source files, required packages, entrypoint (for Python CLI App), etc.
+1. **build**: Source files of the package that will be zipped into `.whl`, this is a temporary folder so you can simply ignore it
+1. **{APP_NAME}.egg-info** - The metadata of the package - path to app source files, required packages, entrypoint (for Python CLI App), etc.
 1. **dist**: - The artifacts that can be used by pip to install the Python app. The wheel file name is dependant on the [wheel's type](https://realpython.com/python-wheels/#different-types-of-wheels).  If you didn't specify anything, you'll probably generate this filename - `{APP_NAME}-{APP_VERSION}-py3-none-any.whl`
 
 ### Install A Wheel Package
