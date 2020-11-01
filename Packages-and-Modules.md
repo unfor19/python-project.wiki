@@ -20,8 +20,10 @@
 
 - If you intend to import a package or a module that is **not part of the same project**, you'll have to use **absolute paths**. This can be done with [importlib](https://docs.python.org/3/library/importlib.html), see this [StackOverflow Question](https://stackoverflow.com/questions/67631/how-to-import-a-module-given-the-full-path).
 
+
 ### Why do relative imports raise a problem in pylint?
 
-The error - `Attempted relative import beyond top-level packagepylint(relative-beyond-top-level)`
-
-- **I don't know**, all I can say is that it doesn't happen with [flake8](https://flake8.pycqa.org/en/latest/)
+**I don't know**, all I can say is that it doesn't happen with [flake8](https://flake8.pycqa.org/en/latest/), I'm referring to the following warning
+```bash
+Attempted relative import beyond top-level-package pylint(relative-beyond-top-level)
+```
