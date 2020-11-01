@@ -1,4 +1,3 @@
-
 ### Project, Packages, Modules, And Scripts
 
 - **Project**: A directory, also known as the top-level package, which contains packages and modules
