@@ -1,10 +1,14 @@
+## Goal
+
+Get familiar with the fundamental terms of a Python project.
+
+
 ### Project, Packages, Modules, And Scripts
 
 - **Project**: A directory, also known as the top-level package, which contains packages and modules
 - **Package (in a project)**: a directory which contains modules and/or packages (sub-directories)
 - **Module**: a Python script (`.py`) which can be imported with `import` and `from`
 - **Script**: a Python script (`.py`) which can be exected from the terminal. This will be the only reference to the word _script_, since we're not scripting, we're developing a Python package
-
 
 ### Packages Which Are Not Part Of The Project
 
