@@ -7,7 +7,7 @@ Covering the possible ways to execute a Python module (script) from the command-
 1. You are familiar with [Packages and Modules](https://github.com/unfor19/python-project/wiki/Packages-and-Modules)
 1. It would be easier to understand the examples if you run the examples by yourself - [use this project as a template](https://github.com/unfor19/python-project/generate)
 
-### Executing all available modules from the terminal
+### Executing Scripts And Modules
 
 In the following examples, all the modules are executed from the project's root directory (top-level package). This is important since the root dir has access to all the packages (sub-directories) in the project.
 
