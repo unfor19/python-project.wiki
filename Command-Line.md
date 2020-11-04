@@ -1,10 +1,11 @@
+## Goal
+
+Covering the possible ways to execute a Python module (script) from the command-line (terminal).
+
 ## Requirements
+
 1. You are familiar with [Packages and Modules](https://github.com/unfor19/python-project/wiki/Packages-and-Modules)
 1. It would be easier to understand the examples if you run the examples by yourself - [use this project as a template](https://github.com/unfor19/python-project/generate)
-
-## Getting Started
-
-We'll go over the possible ways to execute a Python module (script) from the command-line (terminal).
 
 ### Executing all available modules from the terminal
 
