@@ -155,7 +155,7 @@ One reason that kittens sleep so much is because a growth hormone is released on
 
 ### What's `runpy` and why do you use it in `main.py`?
 
-The `runpy` package provides the ability to run modules from a module (Python script).
+The `runpy` package provides the ability to run modules from a module (Python script). This package is shipped with Python so there's no need to install it.
 
 [main.py](https://github.com/unfor19/python-project/blob/master/main.py)
 
