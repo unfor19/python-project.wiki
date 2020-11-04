@@ -81,7 +81,7 @@
   Cats sleep 16 to 18 hours per day. When cats are asleep, they are still alert to incoming stimuli. If you poke the tail of a sleeping cat, it will respond accordingly.
   ```
 
-- If the `PWD` is a subdirectory of the project, such as `python-project/appy`, an attempt to execute a module which contains relative imports, will raise the exception below. Remember, your `PWD` should always be the project's root directory, in this case it's `python-project`.
+- If the `PWD` is a subdirectory of the project, such as `python-project/src/appy`, an attempt to execute a module which contains relative imports, will raise the exception below. Remember, your `PWD` should always be the project's root directory, in this case, it's `python-project`.
 
   ```bash
   # PWD is `src/appy`
@@ -108,7 +108,7 @@
   My Path: python-project/src/appy/utils/message.py
   ```
 
-- Invoking a function from the terminal is also possible by using the `-c` flag. Surprise, it's possible to pass arguments in a more intuitive way, for example `app.main(my_arg1, my_arg2)`
+- Invoking a function from the terminal is also possible by using the `-c` flag. Surprise, it's possible to pass arguments in a more intuitive way, for example `src.app.main(my_arg1, my_arg2)`
   ```bash
   (python-project) $ python -c "import src.appy.core.app as app; app.main()"
   Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
@@ -123,7 +123,7 @@
 - In this tutorial, we used both `-c` and `-m` flags
 - Read the docs to learn about more flags - [Using cmdline](https://docs.python.org/3/using/cmdline.html)
 
-### Why is it possible to execute `python -m appy`?
+### Why is it possible to execute `python -m src.appy`?
 
 The [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py) file acts like the `if __main__` code snippet, but on packages. This enables the `appy` package to be executed with `python -m` or with [runpy](https://docs.python.org/3/library/runpy.html)
 
