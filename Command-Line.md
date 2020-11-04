@@ -6,7 +6,7 @@
 
 ### Executing modules from the project's root directory (top-level package)
 
-- [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
+- [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
 
   ```bash
   (python-project) $ python main.py
