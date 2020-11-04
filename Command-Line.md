@@ -4,11 +4,16 @@
 
 ## Getting Started
 
-### Executing modules from the project's root directory (top-level package)
+We'll go over the possible ways to execute a Python module (script) from the command-line (terminal).
+
+### Executing all available modules from the terminal
+
+In the following examples, all the modules are executed from the project's root directory (top-level package). This is important since the root dir has access to all the packages (sub-directories) in the project.
 
 - [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
 
   ```bash
+  # Excuting as a script - works as long as there are no relative imports of parent packages
   (python-project) $ python main.py
   My Path: python-project/main.py
   Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
@@ -17,7 +22,7 @@
   Hello Willy Wonka, here's the cat fact of the day:
   Jaguars are the only big cats that don't roar.
 
-
+  # Excuting as a module - works because of the __main__.py file
   (python-project) $ python -m src.appy
   My Path: python-project/src/appy/__main__.py
   Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
@@ -31,12 +36,14 @@
 
   ```bash
   # Contains relative imports - `..utils.message`
+  # Excuting as a script - causes issues with relative imports of parent packages
   (python-project) $ python src/appy/core/app.py
   Traceback (most recent call last):
     File "src/appy/core/app.py", line 1, in <module>
       from ..utils import message, img_ascii
   ImportError: attempted relative import with no known parent package
 
+  # Excuting as a module - works perfect with relative imports
   (python-project) $ python -m src.appy.core.app
   My Path: python-project/src/appy/core/app.py
   Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
@@ -50,10 +57,12 @@
 - [src/appy/utils/message.py](https://github.com/unfor19/python-project/blob/master/src/appy/utils/message.py)
 
   ```bash
-  # Doesn't contain relative imports, so no exceptions were raised
+  # Doesn't contain relative imports
+  # Executing as a script - no errors since there are no relative imports
   (python-project) $ python src/appy/utils/message.py
   My Path: python-project/src/appy/utils/message.py
 
+  # Executing as a module - works as expected
   (python-project) $ python -m src.appy.utils.message
   python-project/src/appy/utils/message.py
   ```
@@ -65,6 +74,7 @@
 - Trying to invoke a function from the terminal, such as `appy.core.app.main()`, will raise the ModuleNotFound exception. A package must be imported **before** invoking one of its functions.
 
   ```bash
+  # Execute as a module - must import the function before invoking it
   (python-project) $ python -m src.appy.core.app.main
   /Users/meirgabay/.pyenv/versions/3.8.2/Python.framework/Versions/3.8/bin/python: Error while finding module specification for 'src.appy.core.app.main' (ModuleNotFoundError: __path__ attribute not found on 'src.appy.core.app' while trying to find 'src.appy.core.app.main')
   ```
@@ -72,6 +82,7 @@
 - Since you can't invoke `main()` directly from the terminal, calling it from the `if __main__` block enables executing it from the terminal. It's possible to pass arguments, but it's a bit ugly, [read the docs](https://docs.python.org/3/using/cmdline.html) to learn how. The following example attempts to execute the module `appy.core.app`, which in turn call its `if __main__` block
 
   ```bash
+  # Execute as a module - works due to the `if __main__` block
   (python-project) $ python -m src.appy.core.app
   My Path: python-project/src/appy/core/app.py
   Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
@@ -85,6 +96,7 @@
 
   ```bash
   # PWD is `src/appy`
+  # Execute as a module - issues when running from a subdirectory (not from root dir)
   (python-project/src/appy) $ python -m core.app
 
   Traceback (most recent call last):
@@ -100,16 +112,18 @@
 - It doesn't happen when invoking `message`, since `message` doesn't use relative imports
 
   ```bash
+  # Execute as a script - works because there are no relative imports to parent packages, similar to main.py
   (python-project/src/appy) $ python utils/message.py
   My Path: python-project/src/appy/utils/message.py
 
-
+  # Execute as a module - works as expected, no imports of parent packages
   (python-project/src/appy) $ python -m utils.message
   My Path: python-project/src/appy/utils/message.py
   ```
 
 - Invoking a function from the terminal is also possible by using the `-c` flag. Surprise, it's possible to pass arguments in a more intuitive way, for example `src.app.main(my_arg1, my_arg2)`
   ```bash
+  # Execute inline script - providing the "-c" flag with the command as a string, the semi-colon ";" means break-row
   (python-project) $ python -c "import src.appy.core.app as app; app.main()"
   Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
   Insert your name: willy wonka
@@ -128,6 +142,7 @@
 The [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py) file acts like the `if __main__` code snippet, but on packages. This enables the `appy` package to be executed with `python -m` or with [runpy](https://docs.python.org/3/library/runpy.html)
 
 ```bash
+# Execute as a module
 (python-project) $ python -m src.appy
 My Path: python-project/src/appy/__main__.py
 Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
