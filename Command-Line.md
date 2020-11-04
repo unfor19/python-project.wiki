@@ -6,7 +6,7 @@
 
 ### Executing modules from the project's root directory (top-level package)
 
-- [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/appy/__main__.py)
+- [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
 
   ```bash
   (python-project) $ python main.py
@@ -21,7 +21,7 @@
   Hello willy
   ```
 
-- [appy/core/app.py](https://github.com/unfor19/python-project/blob/master/appy/core/app.py)
+- [src/appy/core/app.py](https://github.com/unfor19/python-project/blob/master/src/appy/core/app.py)
 
   ```bash
   # Contains relative imports - `..utils.message`
@@ -38,7 +38,7 @@
   Hello willy
   ```
 
-- [appy/utils/message.py](https://github.com/unfor19/python-project/blob/master/appy/utils/message.py)
+- [src/appy/utils/message.py](https://github.com/unfor19/python-project/blob/master/src/appy/utils/message.py)
 
   ```bash
   # Doesn't contain relative imports, so no exceptions were raised
