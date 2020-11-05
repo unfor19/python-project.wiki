@@ -91,7 +91,7 @@ where = src
 
 The above snippet instructs [setuptools](https://setuptools.readthedocs.io/en/latest/userguide/quickstart.html?highlight=options.packages.find#automatic-package-discovery) to search in the [src](https://github.com/unfor19/python-project/tree/master/src/) directory, for `__init__.py` files. If a directory contains the `__init__.py` file, then it's considered as a package.
 
-### setup.cfg and setup.py
+### `setup.cfg` and `setup.py`
 
 The file [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) contains the package's **static** metadata, which includes all the information and instructions that are required by `pip` to install your package. 
 
@@ -102,6 +102,20 @@ So why do we need [setup.py](https://github.com/unfor19/python-project/blob/mast
 - Set the attributes `version` and `download_url` dynamically, according to the version
 
 The important thing to remember here - `setup.py` and `setup.cfg` complement each other, so you shouldn't maintain the same attribute in both files. The separation should be according to the attribute, if it's never going to change then set it in `setup.cfg`, if the attribute has a dynamic value then it should be set in `setup.py`.
+
+### `MANIFEST.in`
+
+The [MANIFEST.in](https://github.com/unfor19/python-project/blob/master/MANIFEST.in) file is optional and is relevant only if you want to include non-Python files in your package. For example, in this project, we have the file [src/appy/assets/meirg-logo.jpg](https://github.com/unfor19/python-project/blob/master/src/appy/assets/meirg-logo.jpg), this file won't be included in the package unless we specifically set it in [MANIFEST.in](https://github.com/unfor19/python-project/blob/master/MANIFEST.in)
+
+The below snippet is a very simple and generic implementation that should fit most Python packages. To apply it in your Python package, replace `appy` with your package's name.
+
+```bash
+graft src/appy
+include version main.py requirements.txt
+global-exclude *.py[cod] __pycache__ *.so Dockerfile.* .dockerignore
+```
+
+To read more about MANIFEST.in see the official docs - [Using MANIFEST.in](https://packaging.python.org/guides/using-manifest-in/)
 
 ### The difference between __install\_packages__ and __requirements.txt__
 
