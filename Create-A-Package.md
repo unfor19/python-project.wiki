@@ -167,11 +167,12 @@ Scripts that are not specifically related to the source code. These scripts are 
 
 ### CI/CD, git And Docker Related
 
-- **[Dockerfile](https://github.com/unfor19/python-project/blob/master/Dockerfile)**: The recipe for creating a Docker image of the package. More about it in the next blog posts.
-- **[.github/](https://github.com/unfor19/python-project/blob/master/.github)**: Contains [GitHub Actions workflows](https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions). More about it in the next blog posts.
-- **[.gitignore](https://github.com/unfor19/python-project/blob/master/.gitignore)**: Specifies intentionally untracked files that Git should ignore. More about in the [git-scm](https://git-scm.com/docs/gitignore)
-- **[.dockerignore](https://github.com/unfor19/python-project/blob/master/.dockerignore)**: Same as `.gitignore` but for Docker build context. More about it in the next blog posts.
+We'll cover the use of each file in the next blog posts.
 
+- **[Dockerfile](https://github.com/unfor19/python-project/blob/master/Dockerfile)**: The recipe for creating a Docker image of the package.
+- **[.github/](https://github.com/unfor19/python-project/blob/master/.github)**: Contains [GitHub Actions workflows](https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions).
+- **[.gitignore](https://github.com/unfor19/python-project/blob/master/.gitignore)**: Specifies intentionally untracked files that Git should ignore. More about in the [git-scm](https://git-scm.com/docs/gitignore)
+- **[.dockerignore](https://github.com/unfor19/python-project/blob/master/.dockerignore)**: Same as `.gitignore` but for Docker build context.
 
 
 ## References
