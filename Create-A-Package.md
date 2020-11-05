@@ -5,7 +5,7 @@
    ```
 1. The following files in your Python project
    - **[version](https://github.com/unfor19/python-project/blob/master/version)**: set its initial value to `0.0.1`
-   - **[{PACKAGE_NAME}/\_\_init\_\_.py](https://github.com/unfor19/python-project/blob/master/appy/__init__.py)**: set its initial value to `__version__ = '0.0.1'`
+   - **[src/{PACKAGE_NAME}/\_\_init\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__init__.py)**: set its initial value to `__version__ = '0.0.1'`
    - **[README.md](https://github.com/unfor19/python-project/blob/master/README.md)**: this will appear both in GitHub (or any other git host) and PyPi
    - **[setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)**: more about it in the next section
    - **[setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg)**: I use to set the long description should be README.md file and it's written in MarkDown language
@@ -38,12 +38,15 @@ Use **ONE** of the following methods
   packages=['appy', 'appy.core', 'appy.utils']
   ```
 
-### Understanding setup.py
+### Understanding setup.py - WIP
 
-This is your package's metadata, which includes all the information and instructions that are required by `pip` to install your package. See this project's [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py), we'll go through it.
+This is your package's metadata, which includes all the information and instructions that are required by `pip` to install your package. See this project's [setup.py](https://github.com/unfor19/python-project/blob/master/setup.cfg), we'll go through it.
 
 - The first two `with open` commands read `README.md` and `version`, so we can inject them to `setuptools`
 - The third `with open` will automatically update `appy/__init__.py` with the package's version. The version attribute is accessible after importing `appy` by checking its version `appy.__version__`
+
+### Understanding setup.cfg - WIP
+
 - **packages**: a list of **your project's** packages. You can either name them one by one like I did or use the `find_packages()` function, which relies on the fact you put `__init__.py` in each directory which is a package, your call
 - **include_package_data**: for adding [non-code files](https://python-packaging.readthedocs.io/en/latest/non-code-files.html), this also means you should add a `MANIFEST.in` file. I like to keep it `True`, just in case I need to add files in the future
 - **url**: Will appear as the package's HomePage in PyPi, usually it's the URL of your GitHub repository
