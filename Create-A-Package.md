@@ -17,6 +17,52 @@ Full coverage of how to create a Python package, before publishing to [PyPi](htt
 
 ## Getting Started
 
+### Project Structure
+
+This project's tree
+
+```bash
+.
+├── .dockerignore
+├── .github
+│   └── workflows
+│       ├── docker-latest.yml
+│       └── release.yml
+├── .gitignore
+├── Dockerfile
+├── MANIFEST.in
+├── README.md
+├── main.py
+├── pyproject.toml
+├── requirements.txt
+├── scripts
+│   ├── gh_create_release.sh
+│   └── version_validation.sh
+├── setup.cfg
+├── setup.py
+├── src
+│   └── appy
+│       ├── __init__.py
+│       ├── __main__.py
+│       ├── assets
+│       │   ├── __init__.py
+│       │   └── meirg-logo.jpg
+│       ├── core
+│       │   ├── __init__.py
+│       │   └── app.py
+│       └── utils
+│           ├── __init__.py
+│           ├── img_ascii.py
+│           └── message.py
+├── tests
+│   ├── test_api.py
+│   ├── test_greet.py
+│   └── test_img_to_ascii.py
+└── version
+
+9 directories, 27 files
+```
+
 ### The `__init__.py` file
 
 In previous versions of Python, you had to create the `__init__.py` file in each directory that you want to import as a package, they were called _regular packages_. From version 3.3+ [Implicit Namespace Packages](https://www.python.org/dev/peps/pep-0420/) were introduced, which means that any directory without an `__init__.py` file is defined as a _namespace package_.
