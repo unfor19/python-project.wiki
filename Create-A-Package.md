@@ -103,6 +103,12 @@ So why do we need [setup.py](https://github.com/unfor19/python-project/blob/mast
 
 The important thing to remember here - `setup.py` and `setup.cfg` complement each other, so you shouldn't maintain the same attribute in both files. The separation should be according to the attribute, if it's never going to change then set it in `setup.cfg`, if the attribute has a dynamic value then it should be set in `setup.py`.
 
+### The difference between __install\_packages__ and __requirements.txt__
+
+- **[install_requires](https://github.com/unfor19/python-project/blob/master/setup.cfg#L7-L9)**: An abstraction of the required packages, without constraining to a specific version, but only setting the minimum required version, for example, `requests>=2.24.0`
+- **[requirements.txt](https://github.com/unfor19/python-project/blob/master/requirements.txt)**: Constraining the required packages to a specific version for perfect compatibility. This is good for a package that is deployed as an application, for example, a Django web application. An example of how to constrain to a specific version `requests==2.24.0`
+
+
 ### `MANIFEST.in`
 
 The [MANIFEST.in](https://github.com/unfor19/python-project/blob/master/MANIFEST.in) file is optional and is relevant only if you want to include non-Python files in your package. For example, in this project, we have the file [src/appy/assets/meirg-logo.jpg](https://github.com/unfor19/python-project/blob/master/src/appy/assets/meirg-logo.jpg), this file won't be included in the package unless we specifically set it in [MANIFEST.in](https://github.com/unfor19/python-project/blob/master/MANIFEST.in)
@@ -116,12 +122,6 @@ global-exclude *.py[cod] __pycache__ *.so Dockerfile.* .dockerignore
 ```
 
 To read more about MANIFEST.in see the official docs - [Using MANIFEST.in](https://packaging.python.org/guides/using-manifest-in/)
-
-### The difference between __install\_packages__ and __requirements.txt__
-
-- **[install_requires](https://github.com/unfor19/python-project/blob/master/setup.cfg#L7-L9)**: An abstraction of the required packages, without constraining to a specific version, but only setting the minimum required version, for example, `requests>=2.24.0`
-- **[requirements.txt](https://github.com/unfor19/python-project/blob/master/requirements.txt)**: Constraining the required packages to a specific version for perfect compatibility. This is good for a package that is deployed as an application, for example, a Django web application. An example of how to constrain to a specific version `requests==2.24.0`
-
 
 ### Build A Package
 
