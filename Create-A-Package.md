@@ -59,7 +59,7 @@ The important thing to remember here - `setup.py` and `setup.cfg` complement eac
 
 ### The difference between __install\_packages__ and __requirements.txt__
 
-- **install_requires**: And abstraction of the required packages, without constraining to a specific version, but only setting the minimum required version, for example, `requests>=2.24.0`
+- **install_requires**: An abstraction of the required packages, without constraining to a specific version, but only setting the minimum required version, for example, `requests>=2.24.0`
 - **[requirements.txt](https://github.com/unfor19/python-project/blob/master/requirements.txt)**: Constraining the required packages to a specific version for perfect compatibility. This is good for a package that is deployed as an application, for example, a Django web application. An example of how to constrain to a specific version `requests==2.24.0`
 
 
