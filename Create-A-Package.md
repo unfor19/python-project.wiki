@@ -139,7 +139,8 @@ $ (python-project) pip freeze > requirements.txt
 
 #### The difference between __install\_packages__ and __requirements.txt__
 
-- **[install_requires](https://github.com/unfor19/python-project/blob/master/setup.cfg#L7-L9)**: An abstraction of the required packages, without constraining to a specific version, but only setting the minimum required version, for example, `requests>=2.24.0`- **[requirements.txt](https://github.com/unfor19/python-project/blob/master/requirements.txt)**: Constraining the required packages to a specific version for perfect compatibility. This is good for a package that is deployed as an application, for example, a Django web application. An example of how to constrain to a specific version `requests==2.24.0`
+- **[install_requires](https://github.com/unfor19/python-project/blob/master/setup.cfg#L7-L9)**: An abstraction of the required packages, without constraining to a specific version, but only setting the minimum required version, for example, `requests>=2.24.0`
+- **[requirements.txt](https://github.com/unfor19/python-project/blob/master/requirements.txt)**: Constraining the required packages to a specific version for perfect compatibility. This is good for a package that is deployed as an application, for example, a Django web application. An example of how to constrain to a specific version `requests==2.24.0`
 
 
 ### [pyproject.toml](https://github.com/unfor19/python-project/blob/master/pyproject.toml)
