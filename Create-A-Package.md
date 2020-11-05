@@ -75,6 +75,8 @@ A cat has more bones than a human being; humans have 206 and the cat has 230 bon
 
 Contains packages (directories with `__init__.py`) and modules (`*.py`). This is also where you store files that you want to include in the package, such as `*.jpg`, `*.json`, etc. More about it in the next section - `MANIFEST.in`
 
+You might be wondering why the only thing you see under `src/` is [src/appy/](https://github.com/unfor19/python-project/tree/master/src/appy)... It's [best practice](https://github.com/pypa/sampleproject) to place your application's package under `src/` since it makes the build process easier. The main issue that it solves including the file `__main__.py` in the package. It's very tricky to include `__main__.py` when your application package is in the project's root dir.
+
 
 ### [MANIFEST.in](https://github.com/unfor19/python-project/blob/master/MANIFEST.in)
 
