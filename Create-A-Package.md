@@ -6,9 +6,6 @@ Going over a Python project structure, up to a point where you are able to creat
 
 We'll go through each file and directly of this project.
 
-
-### Project Tree
-
 ```bash
 .
 ├── .dockerignore
