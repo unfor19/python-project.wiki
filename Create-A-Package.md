@@ -145,7 +145,7 @@ $ (python-project) pip freeze > requirements.txt
 
 ### [pyproject.toml](https://github.com/unfor19/python-project/blob/master/pyproject.toml)
 
-Declared which build tools such as setuptools and wheel are required for **building** this project. Read more about it in  [What the heck is pyproject.toml](https://snarky.ca/what-the-heck-is-pyproject-toml/) and [PEP 518](https://www.python.org/dev/peps/pep-0518/)
+In this file we declare which build tools such as setuptools and wheel are required for **building** this project. Read more about it in  [What the heck is pyproject.toml](https://snarky.ca/what-the-heck-is-pyproject-toml/) and [PEP 518](https://www.python.org/dev/peps/pep-0518/)
 
 
 ### [README.md](https://github.com/unfor19/python-project/blob/master/README.md)
