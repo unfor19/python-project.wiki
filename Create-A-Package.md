@@ -4,7 +4,7 @@ Going over a Python project structure, up to a point where you are able to creat
 
 ## Getting Started
 
-We'll go through each file and directly of this project.
+We'll go through each file and directory of this project.
 
 ```bash
 .
@@ -152,14 +152,14 @@ The contents of this file will appear both in GitHub (or any other git host) and
 
 ### [tests/](https://github.com/unfor19/python-project/tree/master/tests)
 
-It's great practice to write tests during the development process. This way you can check that you haven't broken anything. Each time that I add a new feature, I add tests, even though it sounds an overkill, it is totally worth it. In this project I'm using the built-in package [unittest](https://docs.python.org/3/library/unittest.html).
+It's a great practice to write tests during the development process. This way you can check that you haven't broken anything. Each time that I add a new feature, I add tests, even though it sounds overkill, it is totally worth it. In this project, I'm using the built-in package [unittest](https://docs.python.org/3/library/unittest.html).
 
 
 ### [scripts/](https://github.com/unfor19/python-project/tree/master/scripts)
 
-Scripts which are not specifically related to the source code. These scripts are usually written in Bash, Python, Go or any other scripting language. In this project, we have two scripts
+Scripts that are not specifically related to the source code. These scripts are usually written in Bash, Python, Go or any other scripting language. In this project, we have two scripts
 
-- **[scripts/version_validation.sh](https://github.com/unfor19/python-project/blob/master/scripts/version_validation.sh)**: Makes sure that the provided release version accomodates with [PEP 440 - # Version Identification and Dependency Specification](https://www.python.org/dev/peps/pep-0440/). It's being used as part of the CI/CD process, more on that in the next blog posts.
+- **[scripts/version_validation.sh](https://github.com/unfor19/python-project/blob/master/scripts/version_validation.sh)**: Makes sure that the provided release version accommodates with [PEP 440 - # Version Identification and Dependency Specification](https://www.python.org/dev/peps/pep-0440/). It's being used as part of the CI/CD process, more on that in the next blog posts.
 - **[scripts/gh_create_release.sh](https://github.com/unfor19/python-project/blob/master/scripts/gh_create_release.sh)**: Create a new GitHub release via command-line (terminal).
 
 
