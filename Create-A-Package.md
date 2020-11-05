@@ -67,7 +67,7 @@ The important thing to remember here - `setup.py` and `setup.cfg` complement eac
 
 Once your project is ready to be built, execute the following command
 
-```
+```bash
 $ python setup.py sdist bdist_wheel
 ```
 
