@@ -4,7 +4,7 @@ Full coverage of how to create a Python package, before publishing to [PyPi](htt
 
 ## Requirements
 1. Install [setuptools](https://setuptools.readthedocs.io/en/latest/) and [wheel](https://wheel.readthedocs.io/en/stable/)
-   ```
+   ```bash
    $ pip install -U setuptools wheel
    ```
 1. The following files in your Python project
