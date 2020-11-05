@@ -1,3 +1,7 @@
+## Goal
+
+Full coverage of how to create a Python package, before publishing to [PyPi](https://pypi.org/)
+
 ## Requirements
 1. Install [setuptools](https://setuptools.readthedocs.io/en/latest/) and [wheel](https://wheel.readthedocs.io/en/stable/)
    ```
@@ -7,8 +11,8 @@
    - **[version](https://github.com/unfor19/python-project/blob/master/version)**: set its initial value to `0.0.1`
    - **[src/{PACKAGE_NAME}/\_\_init\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__init__.py)**: set its initial value to `__version__ = '0.0.1'`
    - **[README.md](https://github.com/unfor19/python-project/blob/master/README.md)**: this will appear both in GitHub (or any other git host) and PyPi
-   - **[setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)**: more about it in the next section
-   - **[setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg)**: I use to set the long description should be README.md file and it's written in MarkDown language
+   - **[setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg)**: static package metadata
+   - **[setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)**: dynamic package metadata
 1. (Optional) [Use this project as a template](https://github.com/unfor19/python-project/generate) if you haven't previously created a Python project
 
 ## Getting Started
@@ -19,40 +23,39 @@ In previous versions of Python, you had to create the `__init__.py` file in each
 
 When creating a Python package with [setuptools](https://pypi.org/project/setuptools/), you'll need to add `__init__.py` to all of the `packages`, so the function [find_packages](https://setuptools.readthedocs.io/en/latest/userguide/package_discovery.html?highlight=find_packages#using-find-or-find-packages) will be able to automatically import them. Read more about it here in the docs - [Listing whole packages](https://docs.python.org/3/distutils/setupscript.html#listing-whole-packages)
 
-An alternative for adding `__init__.py` file to each directory, is to manually add the names of the packages that you want to include in `setup.py`. More on that in the next section.
-
 Another use for the `__init__.py` file is for declaring the `__version__` attribute of your package. This step will be covered in the following sections.
 
-### Possible Methods For Discovering Packages
+### Package Discovery
 
-Use **ONE** of the following methods
+The best way to discover packages in the project (root dir) is to add the `__init__.py` file to every directory that is considered as a package. By doing so, we can use the `options.packages.find` in [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg#L14-L24). Here's the relevant snippet:
 
-- Add `__init__.py` to each package directory, and use `find_packages()`
-  ```
-  packages=find_packages()
-  ```
-- Declare the packages to include in [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)
-  <br>I prefer this approach, it helps to keep the project clean from `__init__.py`, and the package management is solely managed in `setup.py`
+```bash
+### Keep the same structure, Should NOT be changed
+### Remember - create __init__.py in each directory that is a package
+# [options] <--- we're here
+packages = find:
+package_dir =
+    =src
+include_package_data = True
 
-  ```
-  packages=['appy', 'appy.core', 'appy.utils']
-  ```
+[options.packages.find]
+where = src
+### ------------------------------------------------------------------
+```
 
-### Understanding setup.py - WIP
+The above snippet instructs [setuptools](https://setuptools.readthedocs.io/en/latest/userguide/quickstart.html?highlight=options.packages.find#automatic-package-discovery) to search in the [src](https://github.com/unfor19/python-project/tree/master/src/) directory, for `__init__.py` files. If a directory contains the `__init__.py` file, then it's considered as a package.
 
-This is your package's metadata, which includes all the information and instructions that are required by `pip` to install your package. See this project's [setup.py](https://github.com/unfor19/python-project/blob/master/setup.cfg), we'll go through it.
+### setup.cfg and setup.py
 
-- The first two `with open` commands read `README.md` and `version`, so we can inject them to `setuptools`
-- The third `with open` will automatically update `appy/__init__.py` with the package's version. The version attribute is accessible after importing `appy` by checking its version `appy.__version__`
+The file [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) contains the package's **static** metadata, which includes all the information and instructions that are required by `pip` to install your package. 
 
-### Understanding setup.cfg - WIP
+So why do we need [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)? The main reason is, to generate metadata values or perform a special task upon build time. This is how it's being used in this project:
 
-- **packages**: a list of **your project's** packages. You can either name them one by one like I did or use the `find_packages()` function, which relies on the fact you put `__init__.py` in each directory which is a package, your call
-- **include_package_data**: for adding [non-code files](https://python-packaging.readthedocs.io/en/latest/non-code-files.html), this also means you should add a `MANIFEST.in` file. I like to keep it `True`, just in case I need to add files in the future
-- **url**: Will appear as the package's HomePage in PyPi, usually it's the URL of your GitHub repository
-- **download_url**: The location of the package's `tar.gz`, it should be dynamic according to the release version
-- **entry_points**: Relevant for a CLI package only. If your package is only imported then there's no need for that
-- **install_requires**: pip packages that are required to run this package.
+- Getting the package version from [version](https://github.com/unfor19/python-project/blob/master/version) - this file is updated automatically as part of the CI/CD process, more on that in the next blog posts
+- Update [src/appy/\_\_init\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__init__.py) with the current package version
+- Set the attributes `version` and `download_url` dynamically, according to the version
+
+The important thing to remember here - `setup.py` and `setup.cfg` complement each other, so you shouldn't maintain the same attribute in both files. The separation should be according to the attribute, if it's never going to change then set it in `setup.cfg`, if the attribute has a dynamic value then it should be set in `setup.py`.
 
 ### The difference between __install\_packages__ and __requirements.txt__
 
