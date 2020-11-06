@@ -98,7 +98,7 @@ In the following examples, all the modules are executed from the project's root 
   ```
 
 
-### Is it possible to invoke a function from the terminal?
+### Invoke a function from the command-line (terminal)
 
 - Short answer - **it depends**
 
