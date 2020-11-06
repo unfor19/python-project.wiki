@@ -15,17 +15,17 @@ We'll go over the possible way to execute scripts and modules from the command-l
 
 In the following examples, all the modules are executed from the project's root directory (top-level package). This is important since the root dir has access to all the packages (sub-directories) in the project.
 
-[main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
+Executing the [main.py](https://github.com/unfor19/python-project/blob/master/main.py) script and appy as a module with [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
 
 ```bash
 # Executing as a script - works as long as there are no relative imports of parent packages
-  (python-project) $ python main.py
-  My Path: python-project/main.py
-  Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
-  Insert your name: willy wonka
+(python-project) $ python main.py
+My Path: python-project/main.py
+Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
+Insert your name: willy wonka
 
-  Hello Willy Wonka, here's the cat fact of the day:
-  Jaguars are the only big cats that don't roar.
+Hello Willy Wonka, here's the cat fact of the day:
+Jaguars are the only big cats that don't roar.
 
 # Executing as a module - works because of the __main__.py file
 (python-project) $ python -m src.appy
@@ -37,7 +37,7 @@ Hello Willy Wonka, here's the cat fact of the day:
 A cat has more bones than a human being; humans have 206 and the cat has 230 bones.
 ```
 
-[src/appy/core/app.py](https://github.com/unfor19/python-project/blob/master/src/appy/core/app.py)
+Executing the module [src/appy/core/app.py](https://github.com/unfor19/python-project/blob/master/src/appy/core/app.py) from the root directory
 
 ```bash
 # Contains relative imports - `..utils.message`
@@ -58,7 +58,7 @@ Hello Willy Wonka, here's the cat fact of the day:
 Siamese kittens are born white because of the heat inside the mother's uterus before birth. This heat keeps the kittens' hair from darkening on the points.
 ```
 
-[src/appy/utils/message.py](https://github.com/unfor19/python-project/blob/master/src/appy/utils/message.py)
+Executing the module [src/appy/utils/message.py](https://github.com/unfor19/python-project/blob/master/src/appy/utils/message.py) from the root dir
 
 ```bash
 # Doesn't contain relative imports
