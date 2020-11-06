@@ -7,14 +7,18 @@ Covering the possible ways to execute a Python module (script) from the command-
 1. You are familiar with [Packages and Modules](https://github.com/unfor19/python-project/wiki/Packages-and-Modules)
 1. It would be easier to understand the examples if you run the examples by yourself - [use this project as a template](https://github.com/unfor19/python-project/generate)
 
+## Getting Started
+
+We'll go over the possible way to execute scripts and modules from the command-line
+
 ### Executing Scripts And Modules
 
 In the following examples, all the modules are executed from the project's root directory (top-level package). This is important since the root dir has access to all the packages (sub-directories) in the project.
 
-- [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
+[main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
 
-  ```bash
-  # Excuting as a script - works as long as there are no relative imports of parent packages
+```bash
+# Executing as a script - works as long as there are no relative imports of parent packages
   (python-project) $ python main.py
   My Path: python-project/main.py
   Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
@@ -23,82 +27,81 @@ In the following examples, all the modules are executed from the project's root 
   Hello Willy Wonka, here's the cat fact of the day:
   Jaguars are the only big cats that don't roar.
 
-  # Excuting as a module - works because of the __main__.py file
-  (python-project) $ python -m src.appy
-  My Path: python-project/src/appy/__main__.py
-  Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
-  Insert your name: willy wonka
+# Executing as a module - works because of the __main__.py file
+(python-project) $ python -m src.appy
+My Path: python-project/src/appy/__main__.py
+Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
+Insert your name: willy wonka
 
-  Hello Willy Wonka, here's the cat fact of the day:
-  A cat has more bones than a human being; humans have 206 and the cat has 230 bones.
-  ```
+Hello Willy Wonka, here's the cat fact of the day:
+A cat has more bones than a human being; humans have 206 and the cat has 230 bones.
+```
 
-- [src/appy/core/app.py](https://github.com/unfor19/python-project/blob/master/src/appy/core/app.py)
+[src/appy/core/app.py](https://github.com/unfor19/python-project/blob/master/src/appy/core/app.py)
 
-  ```bash
-  # Contains relative imports - `..utils.message`
-  # Excuting as a script - causes issues with relative imports of parent packages
-  (python-project) $ python src/appy/core/app.py
-  Traceback (most recent call last):
-    File "src/appy/core/app.py", line 1, in <module>
-      from ..utils import message, img_ascii
-  ImportError: attempted relative import with no known parent package
+```bash
+# Contains relative imports - `..utils.message`
+# Excuting as a script - causes issues with relative imports of parent packages
+(python-project) $ python src/appy/core/app.py
+Traceback (most recent call last):
+  File "src/appy/core/app.py", line 1, in <module>
+    from ..utils import message, img_ascii
+ImportError: attempted relative import with no known parent package
 
-  # Excuting as a module - works perfect with relative imports
-  (python-project) $ python -m src.appy.core.app
-  My Path: python-project/src/appy/core/app.py
-  Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
-  Insert your name: willy wonka
+# Excuting as a module - works perfect with relative imports
+(python-project) $ python -m src.appy.core.app
+My Path: python-project/src/appy/core/app.py
+Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
+Insert your name: willy wonka
 
-  Hello Willy Wonka, here's the cat fact of the day:
-  Siamese kittens are born white because of the heat inside the mother's uterus before birth. This heat keeps the kittens' hair from 
-  darkening on the points.
-  ```
+Hello Willy Wonka, here's the cat fact of the day:
+Siamese kittens are born white because of the heat inside the mother's uterus before birth. This heat keeps the kittens' hair from darkening on the points.
+```
 
-- [src/appy/utils/message.py](https://github.com/unfor19/python-project/blob/master/src/appy/utils/message.py)
+[src/appy/utils/message.py](https://github.com/unfor19/python-project/blob/master/src/appy/utils/message.py)
 
-  ```bash
-  # Doesn't contain relative imports
-  # Executing as a script - no errors since there are no relative imports
-  (python-project) $ python src/appy/utils/message.py
-  My Path: python-project/src/appy/utils/message.py
+```bash
+# Doesn't contain relative imports
+# Executing as a script - no errors since there are no relative imports
+(python-project) $ python src/appy/utils/message.py
+My Path: python-project/src/appy/utils/message.py
 
-  # Executing as a module - works as expected
-  (python-project) $ python -m src.appy.utils.message
-  python-project/src/appy/utils/message.py
-  ```
+# Executing as a module - works as expected
+(python-project) $ python -m src.appy.utils.message
+python-project/src/appy/utils/message.py
+```
 
-- If the `PWD` is a subdirectory of the project, such as `python-project/src/appy`, an attempt to execute a module which contains relative imports, will raise the exception below. Remember, your `PWD` should always be the project's root directory, in this case, it's `python-project`.
+If the `PWD` is a subdirectory of the project, such as `python-project/src/appy`, an attempt to execute a module which contains relative imports, will raise the exception below. Remember, your `PWD` should always be the project's root directory, in this case, it's `python-project`.
 
-  ```bash
-  # PWD is `src/appy`
-  # Execute as a module - issues when running from a subdirectory (not from root dir)
-  (python-project/src/appy) $ python -m core.app
+```bash
+# PWD is `src/appy`
+# Execute as a module - issues when running from a subdirectory (not from root dir)
+(python-project/src/appy) $ python -m core.app
 
-  Traceback (most recent call last):
-    File "/Users/meirgabay/.pyenv/versions/3.8.2/Python.framework/Versions/3.8/lib/python3.8/runpy.py", line 193, in _run_module_as_main
-      return _run_code(code, main_globals, None,
-    File "/Users/meirgabay/.pyenv/versions/3.8.2/Python.framework/Versions/3.8/lib/python3.8/runpy.py", line 86, in _run_code
-      exec(code, run_globals)
-    File "/Users/meirgabay/python-project/src/appy/core/app.py", line 1, in <module>
-      from ..utils import message, img_ascii
-  ValueError: attempted relative import beyond top-level package
-  ```
+Traceback (most recent call last):
+  File "/Users/meirgabay/.pyenv/versions/3.8.2/Python.framework/Versions/3.8/lib/python3.8/runpy.py", line 193, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Users/meirgabay/.pyenv/versions/3.8.2/Python.framework/Versions/3.8/lib/python3.8/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/Users/meirgabay/python-project/src/appy/core/app.py", line 1, in <module>
+    from ..utils import message, img_ascii
+ValueError: attempted relative import beyond top-level package
+```
 
-- It doesn't happen when invoking `message`, since `message` doesn't use relative imports
+It doesn't happen when invoking `message`, since `message` doesn't use relative imports
 
-  ```bash
-  # Execute as a script - works because there are no relative imports to parent packages, similar to main.py
-  (python-project/src/appy) $ python utils/message.py
-  My Path: python-project/src/appy/utils/message.py
+```bash
+# Execute as a script - works because there are no relative imports to parent packages, similar to main.py
+(python-project/src/appy) $ python utils/message.py
+My Path: python-project/src/appy/utils/message.py
 
-  # Execute as a module - works as expected, no imports of parent packages
-  (python-project/src/appy) $ python -m utils.message
-  My Path: python-project/src/appy/utils/message.py
-  ```
+# Execute as a module - works as expected, no imports of parent packages
+(python-project/src/appy) $ python -m utils.message
+My Path: python-project/src/appy/utils/message.py
+```
 
 
-### Invoke a function from the command-line (terminal)
+### Invoke a function from the command-line
 
 Trying to invoke a function from the terminal, such as `appy.core.app.main()`, will raise the ModuleNotFound exception. A package must be imported **before** invoking one of its functions.
 
