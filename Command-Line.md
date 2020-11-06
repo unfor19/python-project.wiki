@@ -100,40 +100,38 @@ In the following examples, all the modules are executed from the project's root 
 
 ### Invoke a function from the command-line (terminal)
 
-- Short answer - **it depends**
+Trying to invoke a function from the terminal, such as `appy.core.app.main()`, will raise the ModuleNotFound exception. A package must be imported **before** invoking one of its functions.
 
-- Trying to invoke a function from the terminal, such as `appy.core.app.main()`, will raise the ModuleNotFound exception. A package must be imported **before** invoking one of its functions.
-
-  ```bash
-  # Execute as a module - must import the function before invoking it
-  (python-project) $ python -m src.appy.core.app.main
-  /Users/meirgabay/.pyenv/versions/3.8.2/Python.framework/Versions/3.8/bin/python: Error while finding module specification for 'src.appy.core.app.main' (ModuleNotFoundError: __path__ attribute not found on 'src.appy.core.app' while trying to find 'src.appy.core.app.main')
+```bash
+# Execute as a module - must import the function before invoking it
+(python-project) $ python -m src.appy.core.app.main
+/Users/meirgabay/.pyenv/versions/3.8.2/Python.framework/Versions/3.8/bin/python: Error while finding module specification for 'src.appy.core.app.main' (ModuleNotFoundError: __path__ attribute not found on 'src.appy.core.app' while trying to find 'src.appy.core.app.main')
   ```
 
-- Since you can't invoke `main()` directly from the terminal, calling it from the `if __main__` block enables executing it from the terminal. It's possible to pass arguments, but it's a bit ugly, [read the docs](https://docs.python.org/3/using/cmdline.html) to learn how. The following example attempts to execute the module `appy.core.app`, which in turn call its `if __main__` block
+Since you can't invoke `main()` directly from the terminal, calling it from the `if __main__` block enables executing it from the terminal. It's possible to pass arguments, but it's a bit ugly, [read the docs](https://docs.python.org/3/using/cmdline.html) to learn how. The following example attempts to execute the module `appy.core.app`, which in turn call its `if __main__` block
 
-  ```bash
-  # Execute as a module - works due to the `if __main__` block
-  (python-project) $ python -m src.appy.core.app
-  My Path: python-project/src/appy/core/app.py
-  Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
-  Insert your name: willy wonka
+```bash
+# Execute as a module - works due to the `if __main__` block
+(python-project) $ python -m src.appy.core.app
+My Path: python-project/src/appy/core/app.py
+Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
+Insert your name: willy wonka
 
-  Hello Willy Wonka, here's the cat fact of the day:
-  Cats sleep 16 to 18 hours per day. When cats are asleep, they are still alert to incoming stimuli. If you poke the tail of a sleeping cat, it will respond accordingly.
-  ```
+Hello Willy Wonka, here's the cat fact of the day:
+Cats sleep 16 to 18 hours per day. When cats are asleep, they are still alert to incoming stimuli. If you poke the tail of a sleeping cat, it will respond accordingly.
+```
 
+Invoking a function from the terminal is also possible by using the `-c` flag. Surprise, it's possible to pass arguments in a more intuitive way, for example `src.app.main(my_arg1, my_arg2)`
 
-- Invoking a function from the terminal is also possible by using the `-c` flag. Surprise, it's possible to pass arguments in a more intuitive way, for example `src.app.main(my_arg1, my_arg2)`
-  ```bash
-  # Execute inline script - providing the "-c" flag with the command as a string, the semi-colon ";" means break-row
+```bash
+# Execute inline script - providing the "-c" flag with the command as a string, the semi-colon ";" means break-row
   (python-project) $ python -c "import src.appy.core.app as app; app.main()"
-  Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
-  Insert your name: willy wonka
+Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
+Insert your name: willy wonka
 
-  Hello Willy Wonka, here's the cat fact of the day:
-  Cats can be right-pawed or left-pawed.
-  ```
+Hello Willy Wonka, here's the cat fact of the day:
+Cats can be right-pawed or left-pawed.
+```
 
 ### What are the available command-line flags in Python?
 
