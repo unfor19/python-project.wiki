@@ -89,11 +89,35 @@ It is recommended to write tests to make sure that everything is working as expe
 
 The most popular tools for writing tests in Python are [unittest](https://docs.python.org/3/library/unittest.html) (built-in) and [pytest](https://docs.pytest.org/en/stable/) (pip). Read more about the differences between them in [pytest-vs-unittest](https://github.com/renzon/pytest-vs-unittest).
 
-To keep things simple, I wrote the [tests](https://github.com/unfor19/python-project/tree/master/tests) in this project with [unittest](https://docs.python.org/3/library/unittest.html)
+To keep things simple, I wrote the [tests/](https://github.com/unfor19/python-project/tree/master/tests) in this project with [unittest](https://docs.python.org/3/library/unittest.html). The following command will discover the test files in [tests/](https://github.com/unfor19/python-project/tree/master/tests) and execute them.
 
-```bash
-$ (python-project) 
-```
+- Clean Output
+    ```bash
+    $ (python-project) python -m unittest discover -s tests
+
+    ....Created the file: C:\Users\unfor19\python-project\.meirg-ascii-test.txt
+    .
+    ----------------------------------------------------------------------
+    Ran 5 tests in 3.510s
+
+    OK
+    ```
+
+- Verbose output
+    ```bash
+    $ (python project) python -m unittest discover -s tests --verbose
+    test_get_fact (test_api.ApiTestCase) ... ok
+    test_firstname (test_greet.GreetTestCase) ... ok
+    test_fullname (test_greet.GreetTestCase) ... ok
+    test_number (test_greet.GreetTestCase) ... ok
+    test_img_to_ascii (test_img_to_ascii.ApiTestCase) ... Created the file: C:\Users\unfor19\python-project\.meirg-ascii-test.txt
+    ok
+
+    ----------------------------------------------------------------------
+    Ran 5 tests in 3.277s
+
+    OK
+    ```
 
 ### Run The Package
 
