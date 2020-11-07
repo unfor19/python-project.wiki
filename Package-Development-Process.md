@@ -53,12 +53,12 @@ If this is the first time you hear this term, then I suggest you go read about t
 Using virtual environments assists with isolating the package's requirements (packages) from the packages which are installed on your machine.
 
 ```bash
-(python-project) $ python -m venv ENV
-(python-project) $ source ./ENV/bin/activate
-(ENV) (python-project) $ pip install .
+(python-project) $ python -m venv ENV                   # create virtual environment
+(python-project) $ source ./ENV/bin/activate            # get in virtual environment
+(ENV) (python-project) $ pip install requests pillow    # install dependencies
 (ENV) (python-project) $ pip freeze > requirements.txt  # generate a list of required packages with version constraints
-(ENV) (python-project) $ deactivate
-(python-project) $ # we're out of the virtual environment
+(ENV) (python-project) $ deactivate                     # get out of virtual environment
+(python-project) $                                      # we're out of the virtual environment
 ```
 
 ### Install the Package From Source Code
@@ -66,7 +66,7 @@ Using virtual environments assists with isolating the package's requirements (pa
 It's possible to install the package from Source code, though each time that your code changes, you'll need to re-install the package to test the newly added features.
 
 ```
-$ pip install .
+$ (python-project) pip install .
 Processing /Users/meirgabay/python-project
 Building wheels for collected packages: unfor19-appy
 ...
@@ -78,11 +78,22 @@ Successfully installed unfor19-appy-0.0.1
 Adding the [--editable](https://pip.pypa.io/en/stable/reference/pip_install/#install-editable) flag enables checking the latest changes of your code, without re-installing the package.
 
 ```
-$ pip install --editable .
+$ (python-project) pip install --editable .
 ```
 
 You **don't need** to do `pip install .` after each time you change the source code. Simply run `pip install --editable .` once, and start developing your Python package!
 
+### Test The Package
+
+It is recommended to write tests to make sure that everything is working as expected, and that new features that you add work along with the current features.
+
+The most popular tools for writing tests in Python are [unittest](https://docs.python.org/3/library/unittest.html) (built-in) and [pytest](https://docs.pytest.org/en/stable/) (pip). Read more about the differences between them in [pytest-vs-unittest](https://github.com/renzon/pytest-vs-unittest).
+
+To keep things simple, I wrote the [tests](https://github.com/unfor19/python-project/tree/master/tests) in this project with [unittest](https://docs.python.org/3/library/unittest.html)
+
+```bash
+$ (python-project) 
+```
 
 ### Run The Package
 
