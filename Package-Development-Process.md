@@ -7,7 +7,7 @@
 
 ### Python Version Management (pyenv)
 
-You should avoid using running Python with `python3` and `pip3`, it's confusing and inconsistent. You should always use a clean `python` and `pip`, and let [pyenv](https://github.com/pyenv/pyenv) do the heavy-lifting for choosing the right Python version.
+You should avoid running Python with `python3` and `pip3`, it's confusing and inconsistent. You should always use a clean `python` and `pip`, and let [pyenv](https://github.com/pyenv/pyenv) do the heavy-lifting for choosing the right Python version.
 
 > pyenv lets you easily **switch between multiple versions of Python**. It's simple, unobtrusive, and follows the UNIX tradition of single-purpose tools that do one thing well.
 
