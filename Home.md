@@ -2,4 +2,5 @@
 
 It is recommended to [use this project as a template](https://github.com/unfor19/python-project/generate) to gain hands-on experience.
 
-Use the menu on the right to navigate through the docs 👉
+Desktop users - use the menu on the right to navigate through the docs 👉
+Mobile users - the menu is at the bottom of the page 👇
