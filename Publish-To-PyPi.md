@@ -97,6 +97,19 @@ To check whether the provided version matches this pattern, with a regular expre
 
 An online example including tests is available at https://regexr.com/5fb9q
 
+### Explaining The Regular Expression
+
+We'll go over it bit by bit
+
+- `^[0-9]+` - String must **start** `^` with at least one or more `+` digits `[0-9]`. Matching patterns: `0`, `23`, `200`
+- `(...)*` - This group `()` can repeat zero to infinite times `*`
+- `\.[0-9]*` - The previous group must start with `.` (`\` backslash escapes `.`), and zero to infinite number `*` of digits `[0-9]`. Matching patterns: `.`, `.1`, `.23`
+- `(...)*` - This group `()` can repeat zero to infinite times `*`
+- `\.[0-9]+` - The previous group must start with `.`, followed by at least one digit `[0-9]`. Matching patterns: `.1`, `.52`, `.202`
+- `(a|b|rc)|(\.post)|(\.dev)` - The previous pattern must be followed by one of the following (`|`) groups `()`. Matching patterns: `a`,  `b`, `rc`, `.post`, `.dev`
+- `[0-9]+$` - String must **end** (`$`) with at least one digit. Matching patterns: `3`, `03`, `92`
+
+
 ## References
 
 - [Using Test-PyPi](https://packaging.python.org/guides/using-testpypi/)
