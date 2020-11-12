@@ -110,7 +110,7 @@ We'll go over it bit by bit
 
 ### Matching Patterns
 
-(PyPa - Packaging and distributing projects)[https://packaging.python.org/guides/distributing-packages-using-setuptools/#choosing-a-versioning-scheme]
+[PyPa - Packaging and distributing projects)[https://packaging.python.org/guides/distributing-packages-using-setuptools/#choosing-a-versioning-scheme]
 
 ```bash
 1.2.0.dev1  # Development release
