@@ -105,12 +105,12 @@ We'll go over it bit by bit
 - `(...)*` - This group `()` can repeat zero to infinite times `*`
 - `\.[0-9]*` - The previous group must start with `.` (`\` backslash escapes `.`), and zero to infinite number `*` of digits `[0-9]`. Matching patterns: `.`, `.1`, `.23`
 - `(...)*` - This group `()` can repeat zero to infinite times `*`
-- `\.[0-9]+(a|b|rc)` or `\.post` or `\.dev` - The previous group must match **one** these patterns: `.1a`,  `.1b`, `.1rc`, `.post`, `.dev`
+- `\.[0-9]+(a|b|rc)` or `\.post` or `\.dev` - The previous group must match **one** of the following patterns: `.1a`,  `.1b`, `.1rc`, `.post`, `.dev`
 - `[0-9]+$` - String must **end** (`$`) with at least one digit. Matching patterns: `3`, `03`, `92`
 
 ### Matching Patterns
 
-[PyPa - Packaging and distributing projects)[https://packaging.python.org/guides/distributing-packages-using-setuptools/#choosing-a-versioning-scheme]
+[PyPa - Packaging and distributing projects](https://packaging.python.org/guides/distributing-packages-using-setuptools/#choosing-a-versioning-scheme)
 
 ```bash
 1.2.0.dev1  # Development release
