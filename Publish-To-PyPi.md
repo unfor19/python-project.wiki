@@ -105,9 +105,29 @@ We'll go over it bit by bit
 - `(...)*` - This group `()` can repeat zero to infinite times `*`
 - `\.[0-9]*` - The previous group must start with `.` (`\` backslash escapes `.`), and zero to infinite number `*` of digits `[0-9]`. Matching patterns: `.`, `.1`, `.23`
 - `(...)*` - This group `()` can repeat zero to infinite times `*`
-- `\.[0-9]+` - The previous group must start with `.`, followed by at least one digit `[0-9]`. Matching patterns: `.1`, `.52`, `.202`
-- `(a|b|rc)|(\.post)|(\.dev)` - The previous pattern must be followed by one of the following (`|`) groups `()`. Matching patterns: `a`,  `b`, `rc`, `.post`, `.dev`
+- `\.[0-9]+(a|b|rc)` or `\.post` or `\.dev` - The previous group must match **one** these patterns: `.1a`,  `.1b`, `.1rc`, `.post`, `.dev`
 - `[0-9]+$` - String must **end** (`$`) with at least one digit. Matching patterns: `3`, `03`, `92`
+
+### Matching Patterns
+
+(PyPa - Packaging and distributing projects)[https://packaging.python.org/guides/distributing-packages-using-setuptools/#choosing-a-versioning-scheme]
+
+```bash
+1.2.0.dev1  # Development release
+1.2.0a1     # Alpha Release
+1.2.0b1     # Beta Release
+1.2.0rc1    # Release Candidate
+1.2.0       # Final Release
+1.2.0.post1 # Post Release
+15.10       # Date based release
+23          # Serial release
+```
+
+### Thoughts
+
+- Why have I used `[0-9]` instead of `\d`? - I found out the hard way that some versions of Bash don't support `\d`, so sticking with `[0-9]` is better
+- Initially, I used `(?<=[0-9])` at the end of the string, instead of `[0-9]+$`. And again, I found out the hard way that [positive lookbehind](https://www.regular-expressions.info/lookaround.html#lookbehind) is not supported in some versions of Bash. Also, it's better to keep it simple, using positive lookahead might look weird to future you
+
 
 
 ## References
