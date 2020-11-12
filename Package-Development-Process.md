@@ -1,3 +1,7 @@
+## Goal
+
+Getting familiar with processes and tools, which are required to develop a Python package.
+
 ## Requirements
 
 1. You've gone through [Create A Package](https://github.com/unfor19/python-project/wiki/create-a-package)
