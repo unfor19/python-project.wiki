@@ -1,3 +1,7 @@
+## Goal
+
+Publishing a Python package to PyPi and Test-PyPi.
+
 ## Requirements
 1. `dist/` directory - contains the artifacts of `sdist` and `bdist_wheel`, see [Build A Package](https://github.com/unfor19/python-project/wiki/build-a-package)
 1. [PyPi account](https://pypi.org/account/register/) - to host the Python package
