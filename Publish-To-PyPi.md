@@ -6,7 +6,7 @@ Publishing a Python package to PyPi and Test-PyPi.
 1. `dist/` directory - contains the artifacts of `sdist` and `bdist_wheel`, see [Build A Package](https://github.com/unfor19/python-project/wiki/build-a-package)
 1. [PyPi account](https://pypi.org/account/register/) - to host the Python package
 1. [twine](https://twine.readthedocs.io/en/latest/#why-should-i-use-this) - A CLI for publishing Python packages to PyPi
-   ```
+   ```bash
    $ pip install -U twine
    ```
 
@@ -21,7 +21,7 @@ Publishing a Python package to PyPi and Test-PyPi.
    - Click **Add token**
    - Save the token in a safe place, we'll use it in the next step
 1. Publish to PyPi with twine - the username should be hardcoded to `__token__`, do **NOT** use your username
-   ```
+   ```bash
    $ twine upload --username __token__ dist/*
    password: pypi-your_token...
    ```
@@ -35,7 +35,7 @@ Publishing a Python package to PyPi and Test-PyPi.
    - [Login to PyPi](https://pypi.org/account/login/) > **Account Settings**
    - Next to `temp global` > Click **Options** > Click **Remove token**
 1. Install the package from PyPi
-   ```
+   ```bash
    $ pip install --upgrade --force-reinstall --no-deps YOUR_PACKAGE_NAME
    ```
    **NOTE**: If you have previously installed the package in development mode, you might want to add `--upgrade` to upgrade to the latest version, `--force-reinstall` to re-install version 0.0.1, or any other existing version, and  `--no-deps` will prevent re-installing dependencies
@@ -49,12 +49,12 @@ Test-PyPi to the rescue!
 
 1. Register for [Test-PyPi](https://test.pypi.org/account/register/)
 1. Do the same process as in `Publish to PyPi`, and add to twine's upload command the `--repository testpypi` flag
-   ```
+   ```bash
    $ twine upload --username __token__ --repository testpypi dist/*
    password: pypi-your_token...
    ```
 1. Install the package from Test PyPi
-   ```
+   ```bash
    $ pip install --upgrade --force-reinstall --no-deps --index-url https://test.pypi.org/simple/ YOUR_PACKAGE_NAME
    ```
    **NOTE**: Don't let it fool you, the string `simple/` is part of the URL, it's not part of the example so don't omit it
