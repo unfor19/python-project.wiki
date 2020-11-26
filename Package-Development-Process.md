@@ -11,11 +11,11 @@ Getting familiar with processes and tools, which are required to develop a Pytho
 
 ### Python Version Management (pyenv)
 
-You should avoid running Python with `python3` and `pip3`, it's confusing and inconsistent. You should always use a clean `python` and `pip`, and let [pyenv](https://github.com/pyenv/pyenv) do the heavy-lifting for choosing the right Python version.
+You should avoid running Python with `python3` and `pip3`; it's confusing and inconsistent. You should always use a clean `python` and `pip`, and let [pyenv](https://github.com/pyenv/pyenv) do the heavy-lifting for choosing the right Python version.
 
 > pyenv lets you easily **switch between multiple versions of Python**. It's simple, unobtrusive, and follows the UNIX tradition of single-purpose tools that do one thing well.
 
-pyenv is great for checking backward compatibility, for example, I have Python 3.8.2 installed and I'd like to check if my Python package runs properly on Python 3.6.7, which is a classic use-case.
+pyenv is great for checking backward compatibility; for example, I have Python 3.8.2 installed, and I'd like to check if my Python package runs properly on Python 3.6.7, which is a classic use-case.
 
 #### Switching To A Different Python Version
 
@@ -52,9 +52,9 @@ Python 3.8.2
 
 ### Python Virtual Environments
 
-If this is the first time you hear this term, then I suggest you go read about the [venv](https://docs.python.org/3/tutorial/venv.html) package.
+If this is the first time you hear this term, I suggest you go read about the [venv](https://docs.python.org/3/tutorial/venv.html) package.
 
-Using virtual environments assists with isolating the package's requirements (packages) from the packages which are installed on your machine.
+Using virtual environments isolates the package's requirements (packages) from the packages installed on your machine.
 
 ```bash
 (python-project) $ python -m venv ENV                   # create virtual environment
@@ -67,7 +67,7 @@ Using virtual environments assists with isolating the package's requirements (pa
 
 ### Install the Package From Source Code
 
-It's possible to install the package from Source code, though each time that your code changes, you'll need to re-install the package to test the newly added features.
+It's possible to install the package from Source code, though each time your code changes, you'll need to re-install the package to test the newly added features.
 
 ```
 $ (python-project) pip install .
@@ -79,17 +79,17 @@ Successfully installed unfor19-appy-0.0.1
 
 ### Install The Package In Development Mode
 
-Adding the [--editable](https://pip.pypa.io/en/stable/reference/pip_install/#install-editable) flag enables checking the latest changes of your code, without re-installing the package.
+Adding the [--editable](https://pip.pypa.io/en/stable/reference/pip_install/#install-editable) flag enables checking the latest changes of your code without re-installing the package.
 
 ```
 $ (python-project) pip install --editable .
 ```
 
-You **don't need** to do `pip install .` after each time you change the source code. Simply run `pip install --editable .` once, and start developing your Python package!
+You **don't need** to do `pip install .` after each time you change the source code. Run `pip install --editable .` once, and start developing your Python package!
 
 ### Test The Package
 
-It is recommended to write tests to make sure that everything is working as expected, and that new features that you add work along with the current features.
+It is recommended to write tests to ensure that everything is working as expected and that the new features that you add work along with the current features.
 
 The most popular tools for writing tests in Python are [unittest](https://docs.python.org/3/library/unittest.html) (built-in) and [pytest](https://docs.pytest.org/en/stable/) (pip). Read more about the differences between them in [pytest-vs-unittest](https://github.com/renzon/pytest-vs-unittest).
 
