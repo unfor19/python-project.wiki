@@ -51,10 +51,15 @@ We'll go through each file and directory of this project.
 
 ### [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
 
-The **[main.py](https://github.com/unfor19/python-project/blob/master/main.py)** file enables running the application from the source code. This file runs appy as a module with [runpy](https://docs.python.org/3/library/runpy.html). It's possible to run appy as a module because it contains the [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py) file. 
+The **[main.py](https://github.com/unfor19/python-project/blob/master/main.py)** file enables running the application as a module from the source code. It's possible to run a module from another module with the [runpy](https://docs.python.org/3/library/runpy.html), which is great since this package is shipped with Python so no installation is required.
+
+The file which declares `appy` as a module is [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py), and the path from `main.py` to appy is `src.appy`.
+
+See examples below
 
 ```bash
 # Excuting as a script - works as long as there are no relative imports of parent packages
+# main.py uses runpy on src.appy > invokes __main__.py
 (python-project) $ python main.py
 My Path: python-project/main.py
 Created the file: /Users/meirgabay/python-project/meirg-ascii.txt  Insert your name: willy wonka
@@ -63,6 +68,7 @@ Hello Willy Wonka, here's the cat fact of the day:
 Jaguars are the only big cats that don't roar.
 
 # Excuting as a module - works because of the __main__.py file
+# invokes __main__.py
 (python-project) $ python -m src.appy
 My Path: python-project/src/appy/__main__.py  Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
 Insert your name: willy wonka
