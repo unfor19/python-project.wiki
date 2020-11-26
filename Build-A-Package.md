@@ -3,7 +3,7 @@
 Build a Python package from source code.
 
 ## Requirements
-1. You've gone through the [Create A Package](https://github.com/unfor19/python-project/wiki/create-a-package)
+1. You've gone through [Create A Package](https://github.com/unfor19/python-project/wiki/create-a-package)
 1. Install [setuptools](https://setuptools.readthedocs.io/en/latest/) and [wheel](https://wheel.readthedocs.io/en/stable/)
    ```bash
    $ pip install -U setuptools wheel
