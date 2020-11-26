@@ -51,7 +51,7 @@ We'll go through each file and directory of this project.
 
 ### [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
 
-The file **[main.py](https://github.com/unfor19/python-project/blob/master/main.py)**: enables running the application from the source code. This file runs appy as a module with [runpy](https://docs.python.org/3/library/runpy.html). It's possible to run appy as a module because it contains the [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py) file. 
+The **[main.py](https://github.com/unfor19/python-project/blob/master/main.py)** file enables running the application from the source code. This file runs appy as a module with [runpy](https://docs.python.org/3/library/runpy.html). It's possible to run appy as a module because it contains the [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py) file. 
 
 ```bash
 # Excuting as a script - works as long as there are no relative imports of parent packages
