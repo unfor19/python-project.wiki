@@ -51,7 +51,7 @@ We'll go through each file and directory of this project.
 
 ### [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
 
-The **[main.py](https://github.com/unfor19/python-project/blob/master/main.py)** file enables running the application as a module from the source code. It's possible to run a module from another module with the [runpy](https://docs.python.org/3/library/runpy.html), which is great since this package is shipped with Python so no installation is required.
+The **[main.py](https://github.com/unfor19/python-project/blob/master/main.py)** file enables running the application as a module from the source code. It's possible to run a module from another module with [runpy](https://docs.python.org/3/library/runpy.html), which is great since this package is shipped with Python so no installation is required.
 
 The file which declares `appy` as a module is [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py), and the path from `main.py` to appy is `src.appy`.
 
