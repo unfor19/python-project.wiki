@@ -13,7 +13,7 @@ We'll go over the possible way to execute scripts and modules from the command-l
 
 ### Executing Scripts And Modules
 
-In the following examples, all the modules are executed from the project's root directory (top-level package). This is important since the root dir has access to all the packages (sub-directories) in the project.
+In the following examples, all the modules are executed from the project's root directory (top-level package). This is important since the root dir can access all the packages (sub-directories) in the project.
 
 Executing the [main.py](https://github.com/unfor19/python-project/blob/master/main.py) script and appy as a module with [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
 
@@ -48,7 +48,7 @@ Traceback (most recent call last):
     from ..utils import message, img_ascii
 ImportError: attempted relative import with no known parent package
 
-# Excuting as a module - works perfect with relative imports
+# Executing as a module - works perfectly with relative imports
 (python-project) $ python -m src.appy.core.app
 My Path: python-project/src/appy/core/app.py
 Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
@@ -71,7 +71,7 @@ My Path: python-project/src/appy/utils/message.py
 python-project/src/appy/utils/message.py
 ```
 
-If the `PWD` is a subdirectory of the project, such as `python-project/src/appy`, an attempt to execute a module which contains relative imports, will raise the exception below. Remember, your `PWD` should always be the project's root directory, in this case, it's `python-project`.
+If the `PWD` is a subdirectory of the project, such as `python-project/src/appy`, an attempt to execute a module that contains relative imports will raise the exception below. Remember, your `PWD` should always be the project's root directory; in this case, it's `python-project`.
 
 ```bash
 # PWD is `src/appy`
@@ -88,7 +88,7 @@ Traceback (most recent call last):
 ValueError: attempted relative import beyond top-level package
 ```
 
-It doesn't happen when invoking `message`, since `message` doesn't use relative imports
+It doesn't happen when invoking `message` since `message` doesn't use relative imports.
 
 ```bash
 # Execute as a script - works because there are no relative imports to parent packages, similar to main.py
@@ -111,7 +111,7 @@ Trying to invoke a function from the terminal, such as `appy.core.app.main()`, w
 /Users/meirgabay/.pyenv/versions/3.8.2/Python.framework/Versions/3.8/bin/python: Error while finding module specification for 'src.appy.core.app.main' (ModuleNotFoundError: __path__ attribute not found on 'src.appy.core.app' while trying to find 'src.appy.core.app.main')
   ```
 
-Since you can't invoke `main()` directly from the terminal, calling it from the `if __main__` block enables executing it from the terminal. It's possible to pass arguments, but it's a bit ugly, [read the docs](https://docs.python.org/3/using/cmdline.html) to learn how. The following example attempts to execute the module `appy.core.app`, which in turn call its `if __main__` block
+Since you can't invoke `main()` directly from the terminal, calling it from the `if __main__` block enables executing it from the terminal. It's possible to pass arguments, but it's a bit ugly, [read the docs](https://docs.python.org/3/using/cmdline.html) to learn how. The following example attempts to execute the module `appy.core.app`, which in turn calls its `if __main__` block.
 
 ```bash
 # Execute as a module - works due to the `if __main__` block
@@ -124,7 +124,7 @@ Hello Willy Wonka, here's the cat fact of the day:
 Cats sleep 16 to 18 hours per day. When cats are asleep, they are still alert to incoming stimuli. If you poke the tail of a sleeping cat, it will respond accordingly.
 ```
 
-Invoking a function from the terminal is also possible by using the `-c` flag. Surprise, it's possible to pass arguments in a more intuitive way, for example `src.app.main(my_arg1, my_arg2)`
+Invoking a function from the terminal is also possible by using the `-c` flag. Surprise, it's possible to pass arguments more intuitively, for example, `src.app.main(my_arg1, my_arg2)`
 
 ```bash
 # Execute inline script - providing the "-c" flag with the command as a string, the semi-colon ";" means break-row
@@ -156,9 +156,9 @@ Hello Willy Wonka, here's the cat fact of the day:
 One reason that kittens sleep so much is because a growth hormone is released only during sleep.
 ```
 
-### What's `runpy` and why do you use it in `main.py`?
+### What's `runpy`, and why do you use it in `main.py`?
 
-The `runpy` package provides the ability to run modules from a module (Python script). This package is shipped with Python so there's no need to install it.
+The `runpy` package provides the ability to run modules from a module (Python script). This package is shipped with Python, so there's no need to install it.
 
 [main.py](https://github.com/unfor19/python-project/blob/master/main.py)
 
@@ -181,7 +181,7 @@ if __name__ == "__main__":
 
 The official definition from the [docs](https://docs.python.org/3/library/functions.html#globals)
 
-> Return a dictionary representing the current global symbol table. This is always the dictionary of the current module (inside a function or method, this is the module where it is defined, not the module from which it is called).
+> Return a dictionary representing the current global symbol table. This is always the dictionary of the current module (inside a function or method; this is the module where it is defined, not the module from which it is called).
 
 ```bash
 (python-project) $ python
