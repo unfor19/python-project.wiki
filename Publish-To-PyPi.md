@@ -66,7 +66,7 @@ In the previous sections, the upload was done by using prompts. We should skip p
 1. Create two secrets in your CI/CD service (GitHub Actions, drone.io, CircleCi, etc.)
    - **PIP_USERNAME**: `__token__`
    - **PIP_PASSWORD**: `pypi-your_token...`
-1. Step the pipeline in your CI/CD service to be triggered by [release](https://docs.github.com/en/free-pro-team@latest/github/administering-a-repository/managing-releases-in-a-repository) (edited or published)
+1. Set the trigger of the CI/CD pipeline to [release](https://docs.github.com/en/free-pro-team@latest/github/administering-a-repository/managing-releases-in-a-repository) (edited or published)
 1. Add the **Publish to PyPi** step to your pipeline. Here's a snippet from [GitHub Actions](https://github.com/unfor19/python-project/blob/master/.github/workflows/release.yml)
 ```yaml
       - name: Publish to PyPi
