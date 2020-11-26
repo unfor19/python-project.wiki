@@ -55,7 +55,8 @@ The file **[main.py](https://github.com/unfor19/python-project/blob/master/main.
 
 ```bash
 # Excuting as a script - works as long as there are no relative imports of parent packages
-(python-project) $ python main.py  My Path: python-project/main.py
+(python-project) $ python main.py
+My Path: python-project/main.py
 Created the file: /Users/meirgabay/python-project/meirg-ascii.txt  Insert your name: willy wonka
 
 Hello Willy Wonka, here's the cat fact of the day:
