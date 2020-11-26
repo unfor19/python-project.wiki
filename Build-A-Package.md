@@ -19,7 +19,8 @@ Once your project is ready to be built, execute the following command
 $ python setup.py sdist bdist_wheel
 ```
 
-- **sdist**: you're creating `setuptools` artifacts - enables installing from source code- **bdist_wheel**: you're creating a `wheel` artifact - a single `.whl` file which is like a ZIP file of the whole package- **Why sdist?**: If the installation from `wheel` fails, for any reason, then `pip` falls back and installs from source code (setuptools)
+- **sdist**: you're creating `setuptools` artifacts - enables installing from source code
+- **bdist_wheel**: you're creating a `wheel` artifact - a single `.whl` file which is like a ZIP file of the whole package- **Why sdist?**: If the installation from `wheel` fails, for any reason, then `pip` falls back and installs from source code (setuptools)
 
 
 ### Build Artifacts
