@@ -27,7 +27,10 @@ $ python setup.py sdist bdist_wheel
 ### Build Artifacts
 
 The following directories will be created after the Build step
-1. **.eggs**:  Contains eggs that were downloaded by setuptools to build, test, and run plug-ins.1. **build**: Source files of the package that will be zipped into `.whl`, this is a temporary folder so you can simply ignore it1. **{APP_NAME}.egg-info** - The metadata of the package - path to app source files, required packages, entrypoint (for Python CLI App), etc.1. **dist**: - The artifacts that can be used by pip to install the Python app. The wheel file name is dependant on the [wheel's type](https://realpython.com/python-wheels/#different-types-of-wheels).  If you didn't specify anything, you'll probably generate this filename - `{APP_NAME}-{APP_VERSION}-py3-none-any.whl`
+1. **.eggs**:  Contains eggs that were downloaded by setuptools to build, test, and run plug-ins
+1. **build**: Source files of the package that will be zipped into `.whl`, this is a temporary folder so you can simply ignore it
+1. **{APP_NAME}.egg-info**: The metadata of the package, such as path to app source files, required packages, entrypoint (for Python CLI App), etc.
+1. **dist**: The artifacts that can be used by pip to install the Python app. The wheel file name is dependant on the [wheel's type](https://realpython.com/python-wheels/#different-types-of-wheels).  If you didn't specify anything, you'll probably generate this filename `{APP_NAME}-{APP_VERSION}-py3-none-any.whl`
 
 
 ### Install A Wheel Package
