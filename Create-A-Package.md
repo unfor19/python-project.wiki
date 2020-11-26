@@ -1,6 +1,6 @@
 ## Goal
 
-Going over a Python project structure, up to a point where you are able to create a Python package.
+Going over a Python project structure up to a point where you can create a Python package.
 
 ## Getting Started
 
@@ -51,14 +51,14 @@ We'll go through each file and directory of this project.
 
 ### [main.py](https://github.com/unfor19/python-project/blob/master/main.py) and [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py)
 
-The **[main.py](https://github.com/unfor19/python-project/blob/master/main.py)** file enables running the application as a module from the source code. It's possible to run a module from another module with [runpy](https://docs.python.org/3/library/runpy.html), which is great since this package is shipped with Python so no installation is required.
+The **[main.py](https://github.com/unfor19/python-project/blob/master/main.py)** file enables running the application as a module from the source code. It's possible to run a module from another module with [runpy](https://docs.python.org/3/library/runpy.html), and luckily this package is shipped with Python, so no installation is required.
 
 The file which declares `appy` as a module is [src/appy/\_\_main\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__main__.py), and the path from `main.py` to appy is `src.appy`.
 
 See examples below
 
 ```bash
-# Excuting as a script - works as long as there are no relative imports of parent packages
+# Executing as a script - works as long as there are no relative imports of parent packages
 # main.py uses runpy on src.appy > invokes __main__.py
 (python-project) $ python main.py
 My Path: python-project/main.py
@@ -67,7 +67,7 @@ Created the file: /Users/meirgabay/python-project/meirg-ascii.txt  Insert your n
 Hello Willy Wonka, here's the cat fact of the day:
 Jaguars are the only big cats that don't roar.
 
-# Excuting as a module - works because of the __main__.py file
+# Executing as a module - works because of the __main__.py file
 # invokes __main__.py
 (python-project) $ python -m src.appy
 My Path: python-project/src/appy/__main__.py  Created the file: /Users/meirgabay/python-project/meirg-ascii.txt
@@ -84,14 +84,14 @@ Contains packages (directories with `__init__.py`) and modules (`*.py`). This is
 
 You might be wondering why the only thing you see under `src/` is [appy/](https://github.com/unfor19/python-project/tree/master/src/appy), and I'm glad that you find it interesting. I truly do.
 
-It's very tricky to include `__main__.py` when your application package is in the project's root dir `project-dir/appy`. Using this structure `project-dir/src/appy` guarantees that the file `__main__.py` will be included in the package. This is considered as a [Best Practice](https://github.com/pypa/sampleproject) by [PyPa](https://www.pypa.io/en/latest/).
+It's very tricky to include `__main__.py` when your application package is in the project's root dir `project-dir/appy`. Using this structure, `project-dir/src/appy` guarantees that the file `__main__.py` will be included in the package. This is considered as a [Best Practice](https://github.com/pypa/sampleproject) by [PyPa](https://www.pypa.io/en/latest/).
 
 
 ### [MANIFEST.in](https://github.com/unfor19/python-project/blob/master/MANIFEST.in)
 
-This file is optional and is relevant only if you want to include non-Python files in your package. For example, in this project, we have the file [src/appy/assets/meirg-logo.jpg](https://github.com/unfor19/python-project/blob/master/src/appy/assets/meirg-logo.jpg), this file is included in the package because it matched the expressions that were declared in [MANIFEST.in](https://github.com/unfor19/python-project/blob/master/MANIFEST.in), the exact pattern is `graft src/appy`
+This file is optional and is relevant only if you want to include non-Python files in your package. For example, in this project, we have the file [src/appy/assets/meirg-logo.jpg](https://github.com/unfor19/python-project/blob/master/src/appy/assets/meirg-logo.jpg); this file is included in the package because it matched the expressions that were declared in [MANIFEST.in](https://github.com/unfor19/python-project/blob/master/MANIFEST.in), the exact pattern is `graft src/appy`
 
-The below snippet is a very simple and generic implementation that should fit most Python packages. To apply it in your Python package, replace `appy` with your package's name.
+The below snippet is a straightforward and generic implementation that should fit most Python packages. To apply it in your Python package, replace `appy` with your package's name.
 
 ```bash
 graft src/appy
@@ -99,30 +99,30 @@ include version main.py requirements.txt
 global-exclude *.py[cod] __pycache__ *.so Dockerfile.* .dockerignore
 ```
 
-To read more about MANIFEST.in see the official docs - [Using MANIFEST.in](https://packaging.python.org/guides/using-manifest-in/)
+To read more about MANIFEST.in, see the official docs - [Using MANIFEST.in](https://packaging.python.org/guides/using-manifest-in/)
 
 
 ###  [version](https://github.com/unfor19/python-project/blob/master/version)
 
-The source of truth of the package's version. This value is updated automatically by a CI/CD process, more on that in the next blog posts. Its initial value is`0.0.1`.
+The source of truth of the package's version. This value is updated automatically by a CI/CD process; more on that in the next blog posts. Its initial value is`0.0.1`.
 
 
 ### [src/appy/\_\_init\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__init__.py) and `src/appy/*/__init__.py` 
 
-When creating a Python package with [setuptools](https://pypi.org/project/setuptools/), you'll need to add `__init__.py` to all of the `packages`, so the function [find_packages](https://setuptools.readthedocs.io/en/latest/userguide/package_discovery.html?highlight=find_packages#using-find-or-find-packages) will be able to automatically import them. Read more about it here in the docs - [Listing whole packages](https://docs.python.org/3/distutils/setupscript.html#listing-whole-packages).
+When creating a Python package with [setuptools](https://pypi.org/project/setuptools/), you'll need to add `__init__.py` to all of the `packages`, so the function [find_packages](https://setuptools.readthedocs.io/en/latest/userguide/package_discovery.html?highlight=find_packages#using-find-or-find-packages) will be able to import them automatically. Read more about it here in the docs - [Listing whole packages](https://docs.python.org/3/distutils/setupscript.html#listing-whole-packages).
 
 The main purpose of [src/appy/\_\_init\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__init__.py) file is to define the `__version__` attribute of your package. This step will be covered in the following sections.
 
 
 ### [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) and [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py)
 
-The file [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) contains the package's **static** metadata, which includes all the information and instructions that are required by `pip` to install your package. The purpose of [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py) is to generate metadata values **dynamically**, or perform a special task during build time. In this project, these are the tasks that [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py) is doing during build time:
-- Getting the package version from [version](https://github.com/unfor19/python-project/blob/master/version) file - this file is updated automatically as part of the CI/CD process, more on that in the next blog posts
+The file [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) contains the package's **static** metadata, which includes all the information and instructions that are required by `pip` to install your package. The purpose of [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py) is to generate metadata values **dynamically** or perform a special task during build time. In this project, these are the tasks that [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py) is doing during build time:
+- Getting the package version from [version](https://github.com/unfor19/python-project/blob/master/version) file - this file is updated automatically as part of the CI/CD process; more on that in the next blog posts
 - Update [src/appy/\_\_init\_\_.py](https://github.com/unfor19/python-project/blob/master/src/appy/__init__.py) to the current package version
 - Set the attributes `version` and `download_url` dynamically, according to the [version](https://github.com/unfor19/python-project/blob/master/version)
 
-The important thing to remember here - `setup.py` and `setup.cfg` complement each other, so you shouldn't maintain the same attribute in both files. The separation should be according to the attribute, if it's never going to change then set it in `setup.cfg`, if the attribute has a dynamic value then it should be set in `setup.py`.
-To learn more about [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) and [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py), go over them, I've added a bunch of comments in these files.
+The important thing to remember here - `setup.py` and `setup.cfg` complement each other, so you shouldn't maintain the same attribute in both files. The separation should be according to the attribute; if it's never going to change, then set it in `setup.cfg`; if the attribute has a dynamic value, then it should be set in `setup.py`.
+To learn more about [setup.cfg](https://github.com/unfor19/python-project/blob/master/setup.cfg) and [setup.py](https://github.com/unfor19/python-project/blob/master/setup.py), go over them; I've added a bunch of comments in these files.
 
 #### Package Discovery
 
@@ -143,7 +143,7 @@ where = src
 
 ### [requirements.txt](https://github.com/unfor19/python-project/blob/master/requirements.txt)
 
-A list of packages including version constraints, that are required for **running** the package. This file is usually generated in a [Python Virtual Environment](https://docs.python.org/3/tutorial/venv.html), by executing the following command
+A list of packages, including version constraints, that are required for **running** the package. This file is usually generated in a [Python Virtual Environment](https://docs.python.org/3/tutorial/venv.html) by executing the following command
 
 ```bash
 $ (python-project) pip freeze > requirements.txt
@@ -152,12 +152,12 @@ $ (python-project) pip freeze > requirements.txt
 #### The difference between __install\_packages__ and __requirements.txt__
 
 - **[install_requires](https://github.com/unfor19/python-project/blob/master/setup.cfg#L7-L9)**: An abstraction of the required packages, without constraining to a specific version, but only setting the minimum required version, for example, `requests>=2.24.0`
-- **[requirements.txt](https://github.com/unfor19/python-project/blob/master/requirements.txt)**: Constraining the required packages to a specific version for perfect compatibility. This is good for a package that is deployed as an application, for example, a Django web application. An example of how to constrain to a specific version `requests==2.24.0`
+- **[requirements.txt](https://github.com/unfor19/python-project/blob/master/requirements.txt)**: Constraining the required packages to a specific version for perfect compatibility. This is good for a package deployed as an application, for example, a Django web application. An example of how to constrain to a specific version `requests==2.24.0`
 
 
 ### [pyproject.toml](https://github.com/unfor19/python-project/blob/master/pyproject.toml)
 
-In this file we declare which build tools, such as [setuptools](https://pypi.org/project/setuptools/) and [wheel](https://pypi.org/project/wheel/), are required for **building** this project. Read more about it in  [What the heck is pyproject.toml](https://snarky.ca/what-the-heck-is-pyproject-toml/) and [PEP 518](https://www.python.org/dev/peps/pep-0518/)
+In this file, we declare which build tools, such as [setuptools](https://pypi.org/project/setuptools/) and [wheel](https://pypi.org/project/wheel/), are required for **building** this project. Read more about it in  [What the heck is pyproject.toml](https://snarky.ca/what-the-heck-is-pyproject-toml/) and [PEP 518](https://www.python.org/dev/peps/pep-0518/)
 
 
 ### [README.md](https://github.com/unfor19/python-project/blob/master/README.md)
@@ -167,14 +167,14 @@ The contents of this file will appear both in GitHub (or any other git host) and
 
 ### [tests/](https://github.com/unfor19/python-project/tree/master/tests)
 
-It's a great practice to write tests during the development process. This way you can check that you haven't broken anything. Each time that I add a new feature, I add tests, even though it sounds like an overkill, it's totally worth it. 
+It's a great practice to write tests during the development process. This way, you can check that you haven't broken anything. Each time I add a new feature, I add tests; even though it sounds like overkill, it's totally worth it. 
 
-In this project, I'm using the built-in package [unittest](https://docs.python.org/3/library/unittest.html) to test my application.
+I'm using the built-in package [unittest](https://docs.python.org/3/library/unittest.html) to test my application in this project.
 
 
 ### [scripts/](https://github.com/unfor19/python-project/tree/master/scripts)
 
-Scripts that are not specifically related to the source code. These scripts are usually written in Bash, Python, Go or any other scripting language. In this project, we have two scripts
+Scripts that are not specifically related to the source code. These scripts are usually written in Bash, Python, Go, or any other scripting language. In this project, we have two scripts.
 
 - **[scripts/version_validation.sh](https://github.com/unfor19/python-project/blob/master/scripts/version_validation.sh)**: Makes sure that the provided release version accommodates with [PEP 440 - Version Identification and Dependency Specification](https://www.python.org/dev/peps/pep-0440/). It's being used as part of the CI/CD process, more on that in the next blog posts.
 - **[scripts/gh_create_release.sh](https://github.com/unfor19/python-project/blob/master/scripts/gh_create_release.sh)**: Create a new GitHub release via command-line (terminal).
