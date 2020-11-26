@@ -19,7 +19,7 @@ Publishing a Python package to PyPi and Test-PyPi.
    - **Token name**: `temp-global`
    - **Scope**: `Entire account (all projects)`
    - Click **Add token**
-   - Save the token in a safe place, we'll use it in the next step
+   - Save the token in a safe place; we'll use it in the next step
 1. Publish to PyPi with twine - the username should be hardcoded to `__token__`, do **NOT** use your username
    ```bash
    $ twine upload --username __token__ dist/*
@@ -30,7 +30,7 @@ Publishing a Python package to PyPi and Test-PyPi.
    - **Token name**: `appy`
    - **Scope**: `appy`
    - Click **Add token**
-   - Save the token in a safe place, we'll get to that
+   - Save the token in a safe place; we'll get to that
 1. Remove `temp-global` API token - we don't need it anymore
    - [Login to PyPi](https://pypi.org/account/login/) > **Account Settings**
    - Next to `temp global` > Click **Options** > Click **Remove token**
@@ -38,14 +38,14 @@ Publishing a Python package to PyPi and Test-PyPi.
    ```bash
    $ pip install --upgrade --force-reinstall --no-deps YOUR_PACKAGE_NAME
    ```
-   **NOTE**: If you have previously installed the package in development mode, you might want to add `--upgrade` to upgrade to the latest version, `--force-reinstall` to re-install version 0.0.1, or any other existing version, and  `--no-deps` will prevent re-installing dependencies
+   **NOTE**: If you have previously installed the package in development mode, you might want to add `--upgrade` to upgrade to the latest version, `--force-reinstall` to re-install version 0.0.1 or any other existing version, and  `--no-deps` will prevent re-installing dependencies
 
 ### Publish To Test-PyPi
 
-In some cases, you'll want to publish the package to a testing environment before distributing it to your end-users.
+How do you upload your package to PyPi, for testing purposes, without publishing it as an official release?
 
 Test-PyPi to the rescue!
-> a separate instance of the Python Package Index that allows you to try distribution tools and processes without affecting the real index.
+> a separate instance of the Python Package Index allows you to try distribution tools and processes without affecting the real index.
 
 1. Register for [Test-PyPi](https://test.pypi.org/account/register/)
 1. Do the same process as in `Publish to PyPi`, and add to twine's upload command the `--repository testpypi` flag
@@ -57,11 +57,11 @@ Test-PyPi to the rescue!
    ```bash
    $ pip install --upgrade --force-reinstall --no-deps --index-url https://test.pypi.org/simple/ YOUR_PACKAGE_NAME
    ```
-   **NOTE**: Don't let it fool you, the string `simple/` is part of the URL, it's not part of the example so don't omit it
+   **NOTE**: Don't let it fool you; the string `simple/` is part of the URL. It's not part of the example, so don't omit it.
 
 ### Using A CI/CD Service
 
-In the previous sections, the upload was done by using prompts. We should skip prompts when using an automated process such as CI/CD. There are several ways to do so, here's how I do it
+In the previous sections, the upload was done by using prompts. We should skip prompts when using an automated process such as CI/CD. There are several ways to do so. Here's how I do it.
 
 1. Create two secrets in your CI/CD service (GitHub Actions, drone.io, CircleCi, etc.)
    - **PIP_USERNAME**: `__token__`
@@ -89,17 +89,17 @@ The required pattern
 [N!]N(.N)*[{a|b|rc}N][.postN][.devN]
 ```
 
-To check whether the provided version matches this pattern, with a regular expression
+To check whether the provided version matches this pattern, with a regular expression.
 
 ```bash
 ^[0-9]+(\.[0-9]*)*(\.[0-9]+(a|b|rc)|(\.post)|(\.dev))*[0-9]+$
 ```
 
-An online example including tests is available at https://regexr.com/5fb9q
+An online example, including tests, is available at [https://regexr.com/5fb9q](https://regexr.com/5fb9q).
 
 ### Explaining The Regular Expression
 
-We'll go over it bit by bit
+We'll go over it bit by bit.
 
 - `^[0-9]+` - String must **start** `^` with at least one or more `+` digits `[0-9]`. Matching patterns: `0`, `23`, `200`
 - `(...)*` - This group `()` can repeat zero to infinite times `*`
@@ -126,7 +126,7 @@ We'll go over it bit by bit
 ### Thoughts
 
 - Why have I used `[0-9]` instead of `\d`? - I found out the hard way that some versions of Bash don't support `\d`, so sticking with `[0-9]` is better
-- Initially, I used `(?<=[0-9])` at the end of the string, instead of `[0-9]+$`. And again, I found out the hard way that [positive lookbehind](https://www.regular-expressions.info/lookaround.html#lookbehind) is not supported in some versions of Bash. Also, it's better to keep it simple, using positive lookahead might look weird to future you
+- Initially, I used `(?<=[0-9])` at the end of the string, instead of `[0-9]+$`. And again, I found out the hard way that [positive lookbehind](https://www.regular-expressions.info/lookaround.html#lookbehind) is not supported in some versions of Bash. Also, it's better to keep it simple. Using positive lookahead might look weird to future you
 
 
 
