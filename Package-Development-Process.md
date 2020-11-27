@@ -69,7 +69,7 @@ Using virtual environments isolates the package's requirements (packages) from t
 
 It's possible to install the package from Source code, though each time your code changes, you'll need to re-install the package to test the newly added features.
 
-```
+```bash
 $ (python-project) pip install .
 Processing /Users/meirgabay/python-project
 Building wheels for collected packages: unfor19-appy
@@ -81,7 +81,7 @@ Successfully installed unfor19-appy-0.0.1
 
 Adding the [--editable](https://pip.pypa.io/en/stable/reference/pip_install/#install-editable) flag enables checking the latest changes of your code without re-installing the package.
 
-```
+```bash
 $ (python-project) pip install --editable .
 ```
 
@@ -127,7 +127,7 @@ To keep things simple, I wrote the [tests/](https://github.com/unfor19/python-pr
 
 - Run `appy` as a CLI
 
-  ```
+  ```bash
   $ appy
   Insert your name: willy
   Hello willy
@@ -135,7 +135,7 @@ To keep things simple, I wrote the [tests/](https://github.com/unfor19/python-pr
 
 - Run `appy` as a Python module
 
-  ```
+  ```bash
   $ python -m appy
   My Path: .pyenv/versions/3.8.2/Python.framework/Versions/3.8/lib/python3.8/site-packages/unfor19_appy-0.0.1-py3.8.egg/appy/__main__.py
   Insert your name: willy
@@ -146,7 +146,7 @@ To keep things simple, I wrote the [tests/](https://github.com/unfor19/python-pr
 
 - Import `appy` as a package
 
-  ```
+  ```bash
   $ python
   ...
   >>> from appy.utils import message
@@ -156,7 +156,7 @@ To keep things simple, I wrote the [tests/](https://github.com/unfor19/python-pr
 
 ### Uninstall The Package
 
-```
+```bash
 $ pip uninstall -y unfor19-appy
 
 Found existing installation: unfor19-appy 0.0.1
